@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Firmesoft: monte o seu sistema comigo</title>
+<meta name="description" content="Sistemas personalizados para qualquer ramo: posto de combustível, academia, supermercado, pet shop, sushi e outros. Você conta como trabalha e eu monto o sistema com você.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Chakra+Petch:wght@600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="imagens/logo/favicon.ico" sizes="any">
+<link rel="icon" href="imagens/logo/icone-pequeno.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="imagens/logo/icone-180.png">
+<meta name="theme-color" content="#081426">
+<link rel="stylesheet" href="estilo.css">
+<script>
+  // O site abre com movimento. Quem preferir parado usa o botão de pausa, e a escolha fica guardada.
+  (function () {
+    var q = null; try { q = localStorage.getItem("pausado"); } catch (e) {}
+    if (q !== "1") document.documentElement.classList.add("anima");
+  })();
+</script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo">
+  <a class="marca" href="#inicio"><img src="imagens/logo/logo-animada-fundo-escuro.svg" width="502" height="100" alt="Firmesoft"></a>
+  <nav aria-label="Seções">
+    <a href="#posto">Posto</a>
+    <a href="#academia">Academia</a>
+    <a href="#mercado">Supermercado</a>
+    <a href="#ramos">Outros ramos</a>
+    <a href="#monte">Monte o seu</a>
+  </nav>
+  <a class="botao menor" data-contato="instagram">Ver no Instagram</a>
+  <div class="progresso" aria-hidden="true"><i id="barra"></i></div>
+</header>
+<button class="chave" id="chave" type="button"></button>
+
+<main id="conteudo">
+
+  <div class="historia" id="historia">
+    <div class="trilho"><div class="tela" aria-hidden="true"><canvas id="pixels"></canvas><p id="leitura"></p></div></div>
+
+    <section class="passo abertura" id="inicio" data-cena="logo">
+      <div class="fala">
+        <h1>Monte o seu sistema comigo.</h1>
+        <p>Faço sistemas personalizados para qualquer ramo: posto, academia, supermercado, pet shop, sushi. Você conta como trabalha e eu transformo isso em um sistema que a sua equipe consegue usar.</p>
+        <div class="botoes">
+          <a class="botao" href="#monte">Montar o meu sistema</a>
+          <a class="botao claro" data-contato="instagram">Conhecer no Instagram</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="passo" id="posto" data-cena="posto">
+      <div class="fala">
+        <h2>Posto: cada litro com explicação.</h2>
+        <p>Quem tem posto conhece a cena: o turno acabou, o dinheiro não bate e cada um conta uma história. No sistema, venda, tanque e caixa ficam na mesma conta. Se faltaram R$ 12,00, aparece no fechamento daquele turno, e não no fim do mês.</p>
+        <ul>
+          <li>Em quantos dias o combustível acaba e quando fazer o pedido</li>
+          <li>Faturamento separado em pista, loja e troca de óleo</li>
+          <li>Venda a prazo e frota, com o que cada cliente ainda deve</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="passo" id="academia" data-cena="academia">
+      <div class="fala">
+        <h2>Academia: o aluno some antes de cancelar.</h2>
+        <p>Primeiro ele falta uma semana. Depois, duas. Quando pede o cancelamento, a decisão já foi tomada faz tempo. O sistema mostra quem parou de vir enquanto ainda dá para mandar uma mensagem e trazer a pessoa de volta.</p>
+        <ul>
+          <li>Lista de quem está em risco, com o motivo</li>
+          <li>Mensalidades do mês com QR de Pix, e baixa feita pelo gerente</li>
+          <li>Grade da semana, reserva de vaga e chamada</li>
+          <li>Recepção e instrutor não veem o seu faturamento</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="passo" id="mercado" data-cena="mercado">
+      <div class="fala">
+        <h2>Supermercado: passou no caixa, saiu do estoque.</h2>
+        <p>Prateleira vazia é venda que foi para o concorrente. Quando cada venda desconta do estoque, a lista de compras deixa de ser palpite: você sabe o que está acabando antes do cliente perguntar.</p>
+        <p class="obs">Este eu faço por encomenda. A gente começa pelo que mais dói no seu mercado e cresce a partir daí.</p>
+      </div>
+    </section>
+
+    <section class="passo" id="ramos" data-cena="ramos">
+      <div class="fala">
+        <h2>Tem outro negócio? Eu faço o sistema dele também.</h2>
+        <p>Cada ramo tem a sua rotina, e o sistema personalizado nasce dela. Toque em um exemplo:</p>
+        <div class="ramo-bloco">
+        <div class="pecas" id="lista-ramos" role="group" aria-label="Exemplos de ramos"></div>
+        <p class="obs" id="ramo-texto" aria-live="polite"></p>
+        <a class="botao" id="ramo-botao" href="#monte">Montar para pet shop</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="dores" id="dores">
+    <h2>O que acontece aí no seu negócio?</h2>
+    <p class="guia">Toque nas que você reconhece. Eu já separo as peças certas para o seu sistema.</p>
+    <div class="lista-dores" id="lista-dores"></div>
+    <p class="resposta" id="resposta" aria-live="polite"></p>
+  </section>
+
+  <section class="monte" id="monte">
+    <div class="monte-texto">
+      <h2>Agora vamos montar o seu.</h2>
+      <p>Escolha o que você quer controlar. Cada peça entra no desenho, e no final a sua ideia chega pronta no meu WhatsApp.</p>
+      <div class="pecas" id="pecas" role="group" aria-label="Peças do sistema"></div>
+      <form id="pedido">
+        <label for="ramo">Qual é o seu negócio?</label>
+        <input id="ramo" name="ramo" type="text" maxlength="60" autocomplete="off" placeholder="Pet shop, sushi, oficina">
+        <button class="botao" type="submit">Mandar minha ideia no WhatsApp</button>
+        <p id="resumo" aria-live="polite"></p>
+      </form>
+    </div>
+    <div class="obra" aria-hidden="true">
+      <p class="obra-nome" id="obra-nome">Seu negócio</p>
+      <div class="efe" id="efe"></div>
+    </div>
+  </section>
+
+  <section class="telas" aria-label="Telas do sistema de posto">
+    <div class="telas-rola"><div class="telas-fixa">
+      <div class="telas-topo">
+        <h2>Não é só conversa. Olhe por dentro.</h2>
+        <p>Estas são telas do sistema de posto, com dados de teste.</p>
+      </div>
+      <div class="abas" id="abas" role="group" aria-label="Escolha a tela"></div>
+      <div class="janela"><div class="trilho-telas" id="trilho-telas"></div></div>
+    </div></div>
+    <p class="aviso">O sistema de posto está em fase piloto. A nota fiscal, a cobrança na maquininha e a leitura automática das bombas ainda estão em teste e não fazem parte do que entrego hoje.</p>
+  </section>
+
+  <section class="porque">
+    <h2>Por que montar comigo</h2>
+    <div class="motivos">
+      <div><h3>Você fala com quem faz</h3><p>Sem central de atendimento e sem repetir a história para cada pessoa. A conversa é direto comigo, do primeiro rascunho ao ajuste.</p></div>
+      <div><h3>O sistema aprende o seu jeito</h3><p>Programa pronto obriga a equipe a mudar a rotina para caber nele. Aqui a gente começa pela sua rotina e desenha as telas em volta dela.</p></div>
+      <div><h3>Só entra o que você usa</h3><p>Menos botão na tela é menos erro no balcão e menos tempo ensinando quem chega. O resto pode entrar depois, quando fizer falta.</p></div>
+    </div>
+    <h3 class="como">Como funciona</h3>
+    <ol>
+      <li><b>Você conta.</b> Uma conversa no WhatsApp sobre o que dá trabalho hoje.</li>
+      <li><b>Eu desenho.</b> O sistema nasce da sua rotina, com as peças que você escolheu.</li>
+      <li><b>A gente ajusta.</b> O que não ficou do jeito da sua equipe, a gente muda.</li>
+    </ol>
+  </section>
+
+  <section class="duvidas">
+    <h2>Antes de me chamar</h2>
+    <div>
+      <details><summary>Meu negócio não é posto, academia nem mercado. Você atende?</summary><p>Atendo. Faço sistemas personalizados para pet shop, sushi, oficina, clínica e qualquer outro ramo. Conte como é o seu dia a dia e a gente desenha o sistema a partir daí.</p></details>
+      <details><summary>Não entendo de computador. Consigo usar?</summary><p>É para isso que as telas são feitas em volta da sua rotina. Se algo não ficou claro para quem usa, a gente muda a tela.</p></details>
+      <details><summary>Dá para aproveitar a minha planilha?</summary><p>No sistema de academia, dá: ele importa a lista de alunos em CSV, um formato que o Excel salva, e mostra uma conferência antes de gravar. Nos outros casos, me mande a planilha e eu vejo como aproveitar.</p></details>
+      <details><summary>O sistema de posto já emite nota fiscal?</summary><p>Ainda não com validade fiscal. Essa parte está em teste e depende do certificado e do credenciamento de cada posto.</p></details>
+    </div>
+  </section>
+
+  <section class="contato" id="contato">
+    <div class="borda" id="borda" aria-hidden="true"></div>
+    <h2>Me conte o que dá mais trabalho aí. A gente começa por isso.</h2>
+    <ul>
+      <li><a data-contato="instagram"><span>Instagram</span><b data-valor></b></a></li>
+      <li><a data-contato="whatsapp"><span>WhatsApp</span><b data-valor></b></a></li>
+      <li><a data-contato="email"><span>E-mail</span><b data-valor></b></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer><img src="imagens/logo/logo-fundo-escuro.svg" width="502" height="100" alt="Firmesoft"><a href="#inicio">Voltar ao início</a></footer>
+<script src="contatos.js"></script>
+<script src="movimento.js"></script>
+</body>
+</html>
