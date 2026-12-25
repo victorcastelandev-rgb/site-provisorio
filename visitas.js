@@ -37,7 +37,8 @@
   function passo(tipo, detalhe) { pronta.then(function () { enviar({ p_tipo: tipo, p_detalhe: detalhe || null }); }); }
 
   // Partes do site que a pessoa parou para ver (pelo menos 3 segundos na tela)
-  var partes = { posto: "Posto", academia: "Academia", mercado: "Supermercado", ramos: "Outros ramos", monte: "Monte o seu", contato: "Contato" };
+  var partes = { sistema: "Demonstração do sistema", conta: "Quanto custa não saber", posto: "Posto", academia: "Academia", mercado: "Supermercado",
+    ramos: "Outros ramos", compara: "Comparação", como: "Como trabalhamos", sobre: "Sobre a empresa", dores: "O que acontece no negócio", monte: "Monte o seu", contato: "Contato" };
   var vistas = (guardar(sessao, "vistas") || "").split(","), relogios = {};
   if ("IntersectionObserver" in window) {
     var olho = new IntersectionObserver(function (lista) {
