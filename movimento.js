@@ -381,7 +381,8 @@
     if (!escolhidas.length) { $("#pecas button").focus(); return; }
     if (!zap) { resumo.textContent = "O WhatsApp ainda não foi definido."; return; }
     var n = ramo.value.trim();
-    window.open(linkZap("Olá! Vim pelo site da Firmesoft." + (n ? " Meu negócio: " + n + "." : "") + " Quero montar um sistema que controle: " + escolhidas.join(", ").toLowerCase() + "."), "_blank", "noopener");
+    window.open(linkZap("Olá! Vim pelo site da Firmesoft." + (n ? " Meu negócio: " + n + "." : "") + " Quero montar um sistema que controle: " + escolhidas.join(", ").toLowerCase() + "." + (window.VISITA ? VISITA.final : "")), "_blank", "noopener");
+    if (window.VISITA) VISITA.montou(n, escolhidas.join(", ").toLowerCase());
   });
 
   /* ---------- O que acontece aí ---------- */
