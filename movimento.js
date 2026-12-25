@@ -136,9 +136,9 @@
   var ramos = {
     pet: { nome: "Pet shop", pecas: ["Agenda", "Clientes", "Estoque"], fala: "Agenda de banho e tosa, ficha de cada bichinho com o nome do dono, e a ração que está acabando na prateleira.",
       d: pintar(function (x, y) { return oval(x, y, 15.5, 22, 9, 7.6) ? VERDE : oval(x, y, 3.5, 13.5, 3.4, 4.8) || oval(x, y, 27.5, 13.5, 3.4, 4.8) || oval(x, y, 10.5, 5.5, 3.6, 5.2) || oval(x, y, 20.5, 5.5, 3.6, 5.2) ? BRANCO : null; }) },
-    sushi: { nome: "Sushi", pecas: ["Caixa", "Entregas", "Estoque"], fala: "Pedido do salão e da entrega na mesma fila, o custo de cada combinado e o peixe controlado pela validade.",
+    sushi: { nome: "Sushi", pecas: ["PDV e caixa", "Entregas", "Estoque"], fala: "PDV do salão e pedidos de entrega na mesma fila, o custo de cada combinado e o peixe controlado pela validade.",
       d: pintar(function (x, y) { var r = Math.sqrt((x - 15.5) * (x - 15.5) + (y - 15.5) * (y - 15.5)); return r > 13.6 ? null : r > 11.2 ? VERDE2 : r > 5.4 ? BRANCO : x > 16 && y < 16 ? VERDE : SALMAO; }) },
-    outro: { nome: "Outro ramo", pecas: ["Caixa", "Clientes", "Agenda"], fala: "Oficina, salão, clínica, loja, restaurante. Se tem rotina, dá para virar sistema. Me conte a sua e a gente desenha junto.", d: [] }
+    outro: { nome: "Outro ramo", pecas: ["PDV e caixa", "Clientes", "Agenda"], fala: "Oficina, salão, clínica, loja, restaurante. Se tem rotina, dá para virar sistema. Conte a sua, e o sistema é desenhado em volta dela.", d: [] }
   };
   [[8, 1, 16, 4], [5, 4, 5, 6], [22, 4, 5, 10], [17, 13, 7, 4], [13, 16, 5, 6]].forEach(function (q) {
     for (var j = 0; j < q[3]; j++) for (var i = 0; i < q[2]; i++) {
@@ -271,7 +271,7 @@
       });
       palavras.push(grupo);
     });
-    vindos = $$(".dores > h2, .guia, .lista-dores button, .monte-texto > *, .efe, .motivos > div, .porque li, .duvidas details, .contato h2, .contato li, .borda").map(function (e) { e.classList.add("vem"); return { e: e, v: -1 }; });
+    vindos = $$(".sobe, .dores > h2, .dores > .guia, .lista-dores button, .monte-texto > *, .efe, .porque li, .duvidas details, .contato h2, .contato li, .borda").map(function (e) { e.classList.add("vem"); return { e: e, v: -1 }; });
   }
   function medir() {
     var vh = window.innerHeight, lg = window.innerWidth;
@@ -351,8 +351,9 @@
   }
 
   /* ---------- Monte o seu ---------- */
-  var opcoes = [["Caixa", 11, 3], ["Estoque", 6, 2], ["Clientes", 8, 3], ["Agenda", 4, 2], ["Entregas", 9, 3], ["Equipe", 5, 4], ["Contas", 7, 2], ["Relatórios", 4, 3]];
-  var escolhidas = ["Caixa", "Estoque", "Clientes"], botoes = {}, efe = $("#efe"), resumo = $("#resumo"), ramo = $("#ramo");
+  var opcoes = [["PDV e caixa", 11, 3], ["Estoque", 6, 2], ["Clientes", 8, 3], ["Agenda", 4, 2], ["Entregas", 9, 3], ["Equipe", 5, 4], ["Contas", 7, 2], ["Relatórios", 4, 3]];
+  var escolhidas = ["PDV e caixa", "Estoque", "Clientes"], botoes = {}, efe = $("#efe"), resumo = $("#resumo"), ramo = $("#ramo");
+  function emTexto() { return escolhidas.join(", ").toLowerCase().replace("pdv", "PDV"); }
   function por(nome, sim) {
     var i = escolhidas.indexOf(nome);
     if (sim && i < 0) escolhidas.push(nome); else if (!sim && i >= 0) escolhidas.splice(i, 1);
@@ -367,7 +368,7 @@
       f.append(a, b, d, g); efe.appendChild(f);
     });
     opcoes.forEach(function (o) { botoes[o[0]].setAttribute("aria-pressed", escolhidas.indexOf(o[0]) >= 0); });
-    resumo.textContent = escolhidas.length ? "Seu sistema controla: " + escolhidas.join(", ").toLowerCase() + "." : "Escolha pelo menos uma peça para começar.";
+    resumo.textContent = escolhidas.length ? "Seu sistema controla: " + emTexto() + "." : "Escolha pelo menos um módulo para começar.";
   }
   opcoes.forEach(function (o) {
     var b = botoes[o[0]] = cria("button", "", o[0]); b.type = "button";
@@ -381,13 +382,13 @@
     if (!escolhidas.length) { $("#pecas button").focus(); return; }
     if (!zap) { resumo.textContent = "O WhatsApp ainda não foi definido."; return; }
     var n = ramo.value.trim();
-    window.open(linkZap("Olá! Vim pelo site da Firmesoft." + (n ? " Meu negócio: " + n + "." : "") + " Quero montar um sistema que controle: " + escolhidas.join(", ").toLowerCase() + "." + (window.VISITA ? VISITA.final : "")), "_blank", "noopener");
-    if (window.VISITA) VISITA.montou(n, escolhidas.join(", ").toLowerCase());
+    window.open(linkZap("Olá! Vim pelo site da Firmesoft." + (n ? " Meu negócio: " + n + "." : "") + " Quero montar um sistema que controle: " + emTexto() + "." + (window.VISITA ? VISITA.final : "")), "_blank", "noopener");
+    if (window.VISITA) VISITA.montou(n, emTexto());
   });
 
   /* ---------- O que acontece aí ---------- */
   var dores = [
-    ["O caixa não bate e ninguém sabe explicar", ["Caixa", "Equipe"]],
+    ["O caixa não bate e ninguém sabe explicar", ["PDV e caixa", "Equipe"]],
     ["O produto acaba e quem avisa é o cliente", ["Estoque"]],
     ["O cliente some e só percebo tarde", ["Clientes"]],
     ["Tem conta esquecida e cobrança atrasada", ["Contas"]],
@@ -403,11 +404,11 @@
       b.setAttribute("aria-pressed", i < 0);
       var pecas = [];
       marcadas.forEach(function (m) { m[1].forEach(function (x) { if (pecas.indexOf(x) < 0) pecas.push(x); }); });
-      escolhidas = pecas.length ? pecas : ["Caixa", "Estoque", "Clientes"]; montar();
+      escolhidas = pecas.length ? pecas : ["PDV e caixa", "Estoque", "Clientes"]; montar();
       resposta.textContent = "";
       if (!pecas.length) return;
       var a = cria("a", "", "Ver o seu sistema montado"); a.href = "#monte";
-      resposta.append((marcadas.length > 2 ? "Dá para resolver isso tudo num lugar só. " : "Isso tem conserto. ") + (pecas.length > 1 ? "Já separei as peças " : "Já separei a peça ") + pecas.join(", ").replace(/, ([^,]*)$/, " e $1") + ". ", a);
+      resposta.append((marcadas.length > 2 ? "Dá para resolver isso tudo num lugar só. " : "Isso tem conserto. ") + (pecas.length > 1 ? "Os módulos certos são " : "O módulo certo é ") + pecas.join(", ").replace(/, ([^,]*)$/, " e $1") + ". ", a);
     });
   });
 

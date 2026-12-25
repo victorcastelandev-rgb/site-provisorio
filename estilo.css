@@ -42,7 +42,7 @@ a { color: inherit; }
 .tela canvas { width: 100%; height: 100%; display: block; }
 #leitura { position: absolute; left: 52%; right: var(--lado); bottom: 3.5vh; text-align: center; font-weight: 500; color: var(--branco); min-height: 1.6em; }
 .passo { position: relative; min-height: 165vh; padding: 0 var(--lado); pointer-events: none; }
-.passo.abertura { min-height: 125vh; }
+.passo.abertura { min-height: 100vh; }
 #ramos { min-height: 220vh; }
 .ramo-bloco { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
 .anima .w { color: #71869f; transition: color .25s; }
@@ -131,26 +131,24 @@ section.telas { background: var(--fundo2); padding-left: 0; padding-right: 0; }
 .anima .vem { --s: calc(1 - var(--e, 0)); }
 .anima .lista-dores .vem { transform: translateX(calc(var(--s) * -22vw)); opacity: calc(.15 + var(--e, 0) * .85); }
 .anima .lista-dores .vem:nth-child(even) { transform: translateX(calc(var(--s) * 22vw)); }
-.anima .dores > .vem, .anima .contato h2.vem, .anima .monte-texto .vem, .anima .motivos .vem, .anima .duvidas .vem { transform: translateY(calc(var(--s) * 60px)); opacity: calc(.1 + var(--e, 0) * .9); }
+.anima .dores > .vem, .anima .contato h2.vem, .anima .monte-texto .vem, .anima .sobe.vem, .anima .duvidas .vem { transform: translateY(calc(var(--s) * 60px)); opacity: calc(.1 + var(--e, 0) * .9); }
 .anima .porque li.vem, .anima .contato li.vem { clip-path: inset(0 calc(var(--s) * 100%) 0 0); }
 .anima .efe.vem { clip-path: inset(0 calc(var(--s) * 85%) calc(var(--s) * 80%) 0); }
 .anima .borda.vem rect { transform-box: fill-box; transform-origin: bottom; transform: scaleY(clamp(0, calc(var(--e, 0) * 2 - var(--d)), 1)); }
 
 .aviso { margin: 26px var(--lado) 0; max-width: 48em; border-left: 12px solid var(--alerta); padding-left: 18px; }
 
-/* Por que */
-.motivos { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 60px); margin: 40px 0 72px; }
-.motivos p { margin-top: 10px; }
-.como { font-size: 1.8rem; margin-bottom: 20px; }
-.porque ol { display: grid; }
+/* Como trabalhamos */
+.porque ol { display: grid; margin-top: 40px; }
 .porque li { background: var(--fundo2); padding: 20px 24px; font-size: 1.2rem; border-left: 26px solid var(--branco); margin-bottom: 8px; }
-.porque li:nth-child(1) { width: 62%; }
-.porque li:nth-child(2) { width: 80%; border-color: var(--verde2); }
-.porque li:nth-child(3) { width: 100%; border-color: var(--verde); }
+.porque li:nth-child(1) { width: 64%; }
+.porque li:nth-child(2) { width: 76%; border-color: #9fe9c4; }
+.porque li:nth-child(3) { width: 88%; border-color: var(--verde); }
+.porque li:nth-child(4) { width: 100%; border-color: var(--verde2); }
 .porque b { color: var(--branco); }
 
 /* Dúvidas */
-.duvidas { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; padding-top: 0 !important; }
+.duvidas { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; }
 details { border-bottom: 2px solid var(--linha); }
 summary { cursor: pointer; padding: 20px 0; color: var(--branco); font-weight: 600; font-size: 1.2rem; }
 summary::marker { color: var(--verde); }
@@ -166,7 +164,7 @@ details p { padding: 0 0 22px; max-width: 40em; }
 .contato li b { font: 700 clamp(1.05rem, 2.5vw, 2rem)/1.2 "Chakra Petch", sans-serif; overflow-wrap: anywhere; text-align: right; }
 .borda { position: absolute; left: 0; right: 0; bottom: 100%; height: 72px; overflow: hidden; }
 .borda svg { display: block; width: 100%; height: 100%; }
-.porque + .duvidas { padding-bottom: 180px; }
+section.duvidas { padding-bottom: 180px; }
 
 footer { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; padding: 34px var(--lado); }
 footer img { width: 160px; margin-right: auto; }
@@ -178,7 +176,7 @@ footer img { width: 160px; margin-right: auto; }
 .progresso i { display: block; height: 100%; background: repeating-linear-gradient(90deg, var(--verde) 0 14px, transparent 14px 18px); transform: translateX(-100%); }
 html:not(.anima) .progresso { display: none; }
 
-@media (max-width: 960px) { .topo nav { display: none; } .topo .botao { margin-left: auto; } }
+@media (max-width: 1120px) { .topo nav { display: none; } .topo .botao { margin-left: auto; } }
 @media (max-width: 860px) {
   :root { --alto: 62px; }
   .marca img { width: 138px; }
@@ -191,7 +189,7 @@ html:not(.anima) .progresso { display: none; }
   .passo .fala { position: static; width: auto; min-height: 0; padding: 22px 0 0; gap: 16px; }
   .abertura .fala > p { font-size: 1.15rem; }
   .passo { scroll-margin-top: 42svh; }
-  .lista-dores, .monte, .motivos, .duvidas { grid-template-columns: 1fr; }
+  .lista-dores, .monte, .duvidas { grid-template-columns: 1fr; }
   .lista-dores button { font-size: 1.1rem; padding: 18px; }
   .obra { position: static; }
   .efe { min-height: 300px; }
@@ -215,3 +213,148 @@ html:not(.anima) .progresso { display: none; }
   body > footer { padding-bottom: 84px; }
 }
 .privacidade { flex-basis: 100%; max-width: 48em; font-size: 1rem; opacity: .8; }
+
+/* Partes que passam por cima do quadro de pixels */
+.cobre { position: relative; z-index: 3; overflow-x: clip; }
+.convite a { color: var(--verde); font-weight: 600; }
+.nota { margin-top: 22px; max-width: 46em; }
+
+/* Janela do sistema de demonstração */
+section.sistema { background: var(--fundo2); }
+.sistema h2 { max-width: 17em; }
+.sistema .guia { max-width: 44em; }
+.janela-sis { --tinta: #12305e; --borda: #d3dbe8; background: #fff; color: #3a4c69; box-shadow: 14px 14px 0 var(--verde2); max-width: 1240px; }
+.sis-barra { display: flex; align-items: center; gap: 12px; background: var(--fundo); color: #fff; padding: 12px 18px; }
+.sis-barra span { margin-left: auto; color: var(--texto); font-size: 1rem; }
+.sis-corpo { display: grid; grid-template-columns: 200px minmax(0, 1fr); }
+.sis-menu { background: #eef2f8; padding: 14px 0; display: grid; align-content: start; }
+.sis-menu button { display: flex; align-items: center; gap: 12px; font: 600 1.1rem "Chakra Petch", sans-serif; text-align: left; color: var(--tinta); background: none; border: 0; padding: 14px 18px; cursor: pointer; }
+.sis-menu button:hover { background: #dfe6f1; }
+.sis-menu i { width: 12px; height: 12px; background: #b9c6da; }
+.sis-menu [aria-pressed="true"] { background: #fff; }
+.sis-menu [aria-pressed="true"] i { background: #0b7d45; }
+.sis-menu .tem-aviso i { background: var(--alerta); }
+.sis-conteudo { padding: 26px 28px 30px; }
+.sis-conteudo h3, .sis-conteudo h4 { color: var(--tinta); }
+.sis-conteudo h4 { font: 700 1.1rem "Chakra Petch", sans-serif; margin-bottom: 8px; }
+#sis-para { margin: 8px 0 22px; max-width: 46em; }
+.sis-tela { min-height: 430px; }
+.sis-tela b { color: var(--tinta); }
+.sis-tela button { font: 600 1rem Barlow, sans-serif; color: var(--tinta); background: #fff; border: 2px solid var(--borda); padding: 9px 14px; cursor: pointer; }
+.sis-tela button:hover:not(:disabled) { border-color: var(--tinta); }
+.sis-tela button:disabled { opacity: .5; cursor: default; }
+.janela-sis :focus-visible { outline-color: #0b7d45; }
+.duas { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.produtos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.sis-tela .produtos button { display: grid; gap: 4px; align-content: center; justify-items: start; min-height: 96px; background: #eef2f8; border-color: #eef2f8; padding: 12px 14px; text-align: left; }
+.sis-tela .produtos button:active { background: #c9f3dc; }
+.produtos b { font-size: 1.1rem; overflow-wrap: anywhere; }
+.cupom { border: 2px solid var(--borda); padding: 16px 18px; }
+.cupom .vazio { min-height: 3.2em; }
+.linha, .total { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--borda); }
+.linha span { flex: 1; }
+.sis-tela .tirar { padding: 3px 8px; }
+.formas { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 10px; }
+.sis-tela .formas [aria-pressed="true"] { background: var(--tinta); border-color: var(--tinta); color: #fff; }
+.total { border: 0; font-size: 1.15rem; }
+.total b { font: 700 1.7rem "Chakra Petch", sans-serif; }
+.sis-tela .finalizar { width: 100%; background: #0b7d45; border-color: #0b7d45; color: #fff; font-size: 1.15rem; padding: 14px; }
+.aviso-venda { background: #d8f7e6; padding: 14px 18px; margin-bottom: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+.aviso-venda p { flex-basis: 100%; color: var(--tinta); font-weight: 500; }
+.sis-tela table { width: 100%; border-collapse: collapse; }
+.sis-tela th, .sis-tela td { text-align: left; padding: 12px 10px 12px 0; border-bottom: 1px solid var(--borda); vertical-align: top; }
+.sis-tela th { color: var(--tinta); }
+.sis-tela th:last-child, .sis-tela td:last-child { text-align: right; padding-right: 0; white-space: nowrap; }
+.sis-tela .nova td { background: #d8f7e6; }
+.item { display: grid; grid-template-columns: 130px minmax(0, 1fr) 110px auto; align-items: center; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--borda); }
+.item.pessoa { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; }
+.quadradinhos { display: flex; gap: 4px; }
+.quadradinhos i { flex: 1; max-width: 24px; height: 20px; background: #e4eaf3; }
+.quadradinhos .tem { background: #35b878; }
+.baixo .tem { background: var(--alerta); }
+.baixo > span:nth-child(3) { color: #8a5200; font-weight: 600; }
+.contar { display: block; margin-top: 18px; color: var(--tinta); font-weight: 600; }
+.contar input { display: block; margin-top: 8px; width: min(100%, 260px); font: 600 1.3rem Barlow, sans-serif; color: var(--tinta); border: 2px solid #8b9bb5; padding: 11px 14px; background: #fff; }
+.diferenca { margin-top: 14px; padding: 12px 16px; background: #eef2f8; font-weight: 600; }
+.diferenca.bom, .alerta { background: #d8f7e6; color: #075c32; }
+.diferenca.ruim, .alerta.ruim { background: #ffefcc; color: #6e4200; }
+.numeros { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 24px; }
+.numeros p { background: #eef2f8; padding: 14px 16px; display: grid; }
+.numeros b { font: 700 1.35rem "Chakra Petch", sans-serif; }
+.barra { display: grid; grid-template-columns: 90px minmax(0, 1fr) 100px; gap: 14px; align-items: center; padding: 6px 0; }
+.barra b { text-align: right; }
+.trilha { height: 20px; background: #eef2f8; }
+.trilha i { display: block; height: 100%; background: #35b878; }
+.anima .trilha i { transition: width .4s; }
+.alerta { margin-top: 20px; padding: 12px 16px; font-weight: 600; }
+
+.modulos-titulo { margin-top: 64px; font-size: 1.8rem; }
+.modulos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px clamp(24px, 4vw, 56px); margin-top: 26px; max-width: 1240px; }
+.modulos dt { font: 700 1.25rem "Chakra Petch", sans-serif; color: var(--branco); }
+.modulos dt::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 12px; background: var(--verde); }
+.modulos dd { margin: 4px 0 0 24px; }
+.nota { margin-top: 34px; }
+
+/* Conta do descontrole */
+section.conta { background: var(--fundo); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
+.conta label { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; color: var(--branco); font-weight: 600; margin-top: 26px; }
+.conta output { font: 700 1.5rem "Chakra Petch", sans-serif; color: var(--verde); white-space: nowrap; }
+.conta input { width: 100%; height: 40px; accent-color: var(--verde); cursor: pointer; }
+.conta-pixels { display: grid; grid-template-columns: repeat(20, 1fr); gap: 4px; margin-bottom: 26px; }
+.conta-pixels i { aspect-ratio: 1; background: var(--fundo2); }
+.conta-pixels .foi { background: var(--alerta); }
+.anima .conta-pixels i { transition: background .2s; }
+.conta-res p { font-size: 1.4rem; color: var(--branco); }
+.conta-res b { font: 700 clamp(2.4rem, 5vw, 4.2rem)/1 "Chakra Petch", sans-serif; color: var(--alerta); }
+.conta-res .menor { font-size: 1.15rem; color: var(--texto); margin: 8px 0 26px; }
+.conta-res .obs { font-size: 1.125rem; }
+
+/* Comparação */
+.opcoes { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 44px; align-items: stretch; }
+.opcoes > div { padding: 28px clamp(18px, 2.4vw, 34px) 32px; background: var(--fundo2); display: grid; gap: 14px; align-content: start; }
+.opcoes > div:first-child { background: #0a1a31; }
+.opcoes b { color: var(--branco); }
+.opcoes .nosso { background: var(--verde); color: var(--fundo); }
+.opcoes .nosso h3, .opcoes .nosso b { color: var(--fundo); }
+
+/* A Firmesoft */
+section.sobre { background: #fff; color: #3a4c69; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); overflow-x: clip; }
+.sobre img { width: 220px; margin-bottom: 34px; }
+.sobre h2 { color: #12305e; }
+.sobre h2 + p { margin-top: 20px; font-size: 1.2rem; }
+.sobre dl { display: grid; gap: 26px; align-content: center; }
+.sobre dl div { border-left: 12px solid #0b7d45; padding-left: 20px; }
+.sobre dt { font: 700 1.3rem "Chakra Petch", sans-serif; color: #12305e; }
+.sobre dd { margin: 4px 0 0; }
+
+footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.compara, .sobre, .conta { scroll-margin-top: 0; }
+
+@media (max-width: 860px) {
+  section.conta, section.sobre, .opcoes { grid-template-columns: 1fr; }
+  .opcoes { gap: 12px; }
+  .sistema { padding-left: 12px !important; padding-right: 12px !important; }
+  .sistema > h2, .sistema > p { margin-left: 8px; margin-right: 8px; }
+  .janela-sis { box-shadow: none; }
+  .modulos { grid-template-columns: 1fr; gap: 16px; }
+  .modulos, .modulos-titulo { margin-left: 8px; margin-right: 8px; }
+  .sis-barra { flex-wrap: wrap; gap: 4px 10px; }
+  .sis-barra span { margin-left: 0; flex-basis: 100%; }
+  .sis-corpo { grid-template-columns: minmax(0, 1fr); }
+  .sis-menu { position: relative; display: flex; overflow-x: auto; padding: 0; }
+  .sis-menu button { flex: none; padding: 14px; gap: 8px; }
+  .sis-conteudo { padding: 20px 16px 24px; }
+  .duas { grid-template-columns: minmax(0, 1fr); }
+  .produtos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sis-tela .produtos button { min-height: 72px; }
+  .sis-tela .formas button { flex: 1 1 40%; }
+  .item { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; }
+  .item .quadradinhos { grid-row: 2; grid-column: 1 / -1; }
+  .item:not(.pessoa) > span:nth-child(3) { text-align: right; }
+  .item:not(.pessoa) button { grid-column: 1 / -1; justify-self: start; }
+  .item.pessoa { grid-template-columns: minmax(0, 1fr) auto; }
+  .item.pessoa button { grid-row: 1 / 3; grid-column: 2; }
+  .numeros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .barra { grid-template-columns: 74px minmax(0, 1fr) 84px; gap: 8px; }
+  .sis-tela th, .sis-tela td { font-size: 1rem; padding-right: 8px; }
+}
