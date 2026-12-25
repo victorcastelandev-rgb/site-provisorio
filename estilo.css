@@ -214,3 +214,4 @@ html:not(.anima) .progresso { display: none; }
 @media (max-width: 860px) {
   body > footer { padding-bottom: 84px; }
 }
+.privacidade { flex-basis: 100%; max-width: 48em; font-size: 1rem; opacity: .8; }
