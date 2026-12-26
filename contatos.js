@@ -3,5 +3,5 @@
 window.CONTATOS = {
   instagram: "victorcastelan.dev", // só o nome de usuário, sem @
   whatsapp: "5524999667170",       // 55 + DDD + número, só números
-  email: "victorcastelandev@gmail.com"
+  email: "contato@firmesoft.com"
 };
