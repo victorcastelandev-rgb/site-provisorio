@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://firmesoft.com/">
 <meta property="og:title" content="Firmesoft: sistemas de gestão na web">
 <meta property="og:description" content="PDV, vendas, estoque, caixa, clientes e financeiro. Veja as telas reais e experimente a demonstração.">
-<meta property="og:image" content="https://firmesoft.com/imagens/compartilhar-2.png">
+<meta property="og:image" content="https://firmesoft.com/imagens/compartilhar-3.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,34 +20,52 @@
 <link rel="icon" href="imagens/logo/favicon.ico" sizes="any">
 <link rel="icon" href="imagens/logo/icone-pequeno.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="imagens/logo/icone-180.png">
-<meta name="theme-color" content="#ffffff">
-<link rel="stylesheet" href="estilo.css?v=5">
+<meta name="theme-color" content="#081426">
+<link rel="stylesheet" href="estilo.css?v=6">
+<script>
+  // O site abre com movimento. Quem preferir parado usa o botão de pausa, e a escolha fica guardada.
+  (function () {
+    var q = null; try { q = localStorage.getItem("pausado"); } catch (e) {}
+    if (q !== "1") document.documentElement.classList.add("anima");
+  })();
+</script>
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
 <header class="topo">
-  <a class="marca" href="#inicio"><img src="imagens/logo/logo-fundo-claro.svg" width="502" height="100" alt="Firmesoft"></a>
+  <a class="marca" href="#inicio"><img src="imagens/logo/logo-animada-fundo-escuro.svg" width="502" height="100" alt="Firmesoft"></a>
   <nav aria-label="Seções">
-    <a href="#segmentos">Segmentos</a>
+    <a href="#telas">Telas</a>
     <a href="#sistema">Demonstração</a>
+    <a href="#segmentos">Segmentos</a>
     <a href="#como">Como trabalhamos</a>
     <a href="#sobre">A empresa</a>
     <a href="#contato">Contato</a>
   </nav>
-  <a class="botao" data-contato="whatsapp">Falar no WhatsApp</a>
+  <a class="botao menor" data-contato="whatsapp">Falar no WhatsApp</a>
+  <div class="progresso" aria-hidden="true"><i id="barra"></i></div>
 </header>
+<button class="chave" id="chave" type="button"></button>
 
 <main id="conteudo">
 
-  <section class="abertura" id="inicio">
-    <div class="abertura-texto">
-      <h1>Sistemas de gestão na web, feitos para o seu ramo</h1>
-      <div>
+  <div class="historia" id="historia">
+    <div class="trilho"><div class="tela" aria-hidden="true"><canvas id="pixels"></canvas><img id="nome-logo" src="imagens/logo/nome-fundo-escuro.svg" width="377" height="59" alt=""><p id="leitura"></p></div></div>
+
+    <section class="passo abertura" id="inicio" data-cena="logo">
+      <div class="fala">
+        <h1>Sistemas de gestão na web, feitos para o seu ramo</h1>
         <p>A Firmesoft desenvolve o sistema que a sua equipe abre no navegador para vender, controlar o estoque, fechar o caixa e acompanhar o financeiro.</p>
-        <p class="acoes"><a class="botao" data-contato="whatsapp">Falar no WhatsApp</a> <a href="#sistema">Experimentar a demonstração</a></p>
+        <div class="botoes">
+          <a class="botao" data-contato="whatsapp">Falar no WhatsApp</a>
+          <a class="botao claro" href="#telas">Ver as telas</a>
+        </div>
       </div>
-    </div>
+    </section>
+
+    <section class="telas-reais cobre" id="telas">
+      <h2 class="sobe">Telas dos nossos sistemas</h2>
     <div class="visor">
       <div class="visor-abas" id="visor-abas" role="group" aria-label="Escolha a tela">
         <button type="button" aria-pressed="true">Academia: painel do mês</button>
@@ -63,28 +81,115 @@
       </div>
       <p class="legenda">Telas reais dos sistemas da Firmesoft, com dados fictícios.</p>
     </div>
-  </section>
+    </section>
+
+    <section class="sistema cobre" id="sistema">
+      <h2 class="sobe">O que é um sistema de gestão</h2>
+      <p class="guia sobe">É o programa que registra cada venda e faz as contas a partir dela. Faça uma venda no PDV abaixo e veja o que muda no estoque, no caixa e no painel.</p>
+      <div class="janela-sis">
+        <div class="sis-barra"><img src="imagens/logo/icone-pequeno.svg" width="24" height="24" alt=""><b>Loja de exemplo</b><span>Demonstração com dados inventados</span></div>
+        <div class="sis-corpo">
+          <div class="sis-menu" id="sis-menu" role="group" aria-label="Módulos do sistema"></div>
+          <div class="sis-conteudo">
+            <h3 id="sis-titulo"></h3>
+            <p id="sis-para"></p>
+            <div class="sis-tela" id="sis-tela"></div>
+          </div>
+        </div>
+      </div>
+      <h3 class="modulos-titulo sobe">O que cada módulo faz</h3>
+      <dl class="modulos">
+        <div class="sobe"><dt>PDV</dt><dd>Registra a venda no balcão, com os produtos e a forma de pagamento.</dd></div>
+        <div class="sobe"><dt>Vendas</dt><dd>Guarda cada venda do dia, com hora e itens, para consultar depois.</dd></div>
+        <div class="sobe"><dt>Estoque</dt><dd>Baixa a cada venda e mostra o que está na hora de repor.</dd></div>
+        <div class="sobe"><dt>Caixa</dt><dd>Confere o turno e aponta quanto falta ou sobra na gaveta.</dd></div>
+        <div class="sobe"><dt>Clientes</dt><dd>Junta cadastro, compras a prazo e o que cada um ainda deve.</dd></div>
+        <div class="sobe"><dt>Contas</dt><dd>Mostra o que você tem a pagar e a receber, por vencimento.</dd></div>
+        <div class="sobe"><dt>Agenda</dt><dd>Marca horários e reservas sem um cair em cima do outro.</dd></div>
+        <div class="sobe"><dt>Equipe</dt><dd>Define quem entra no sistema e o que cada pessoa pode ver.</dd></div>
+        <div class="sobe"><dt>Painel</dt><dd>Resume o dia para o dono: vendas, movimento e alertas.</dd></div>
+      </dl>
+      <p class="nota">A loja acima é uma demonstração para explicar a ideia. No seu sistema entram só os módulos que você precisa, com os nomes e as telas da sua rotina.</p>
+    </section>
+
+    <section class="conta cobre" id="conta">
+      <div>
+        <h2 class="sobe">Quanto custa não ter controle</h2>
+        <p class="guia sobe">Um troco errado, um produto que saiu sem registro, um fiado esquecido. Cada um parece pequeno. Some o ano e veja.</p>
+        <label for="falta">Quanto some por dia, no seu palpite? <output id="falta-valor" for="falta"></output></label>
+        <input type="range" id="falta" min="5" max="200" step="5" value="20">
+        <label for="dias">Quantos dias por semana você abre? <output id="dias-valor" for="dias"></output></label>
+        <input type="range" id="dias" min="1" max="7" step="1" value="6">
+      </div>
+      <div class="conta-res" aria-live="polite">
+        <div class="conta-pixels" id="conta-pixels" aria-hidden="true"></div>
+        <p><b id="conta-ano"></b> por ano</p>
+        <p class="menor">ou <span id="conta-mes"></span> por mês, pelo seu palpite.</p>
+        <p class="obs">O sistema não devolve esse dinheiro sozinho. Ele mostra em que turno e em que venda a diferença apareceu, para você resolver.</p>
+      </div>
+    </section>
+
+    <section class="passo" id="posto" data-cena="posto">
+      <div class="fala">
+        <h2>Posto de combustível</h2>
+        <p>Quem tem posto conhece a cena: o turno acabou, o dinheiro não bate e cada um conta uma história. No sistema, o PDV, o tanque e o caixa ficam na mesma conta. Se faltaram R$ 12,00, aparece no fechamento daquele turno, e não no fim do mês.</p>
+        <ul>
+          <li>Em quantos dias o combustível acaba e quando fazer o pedido</li>
+          <li>Faturamento separado em pista, loja e troca de óleo</li>
+          <li>Venda a prazo e frota, com o que cada cliente ainda deve</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="passo" id="academia" data-cena="academia">
+      <div class="fala">
+        <h2>Academia</h2>
+        <p>O aluno falta uma semana, depois duas. Quando pede o cancelamento, a decisão já foi tomada. O sistema mostra quem parou de vir enquanto ainda dá para mandar uma mensagem e trazer a pessoa de volta.</p>
+        <ul>
+          <li>Lista de quem está em risco, com o motivo</li>
+          <li>Mensalidades do mês com QR de Pix, e baixa feita pelo gerente</li>
+          <li>Grade da semana, reserva de vaga e chamada</li>
+          <li>Recepção e instrutor não veem o seu faturamento</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="passo" id="mercado" data-cena="mercado">
+      <div class="fala">
+        <h2>Supermercado</h2>
+        <p>Prateleira vazia é venda que foi para o concorrente. Quando cada venda no PDV desconta do estoque, a lista de compras deixa de ser palpite: você sabe o que está acabando antes do cliente perguntar.</p>
+        <p class="obs">Desenvolvido por encomenda. O projeto começa pelo que mais dói no seu mercado e cresce a partir daí.</p>
+      </div>
+    </section>
+
+    <section class="passo" id="ramos" data-cena="ramos">
+      <div class="fala">
+        <h2>Pet shop, sushi e sistemas personalizados</h2>
+        <p>Desenvolvidos por encomenda, a partir da rotina de cada empresa. Toque em um exemplo:</p>
+        <div class="ramo-bloco">
+        <div class="pecas" id="lista-ramos" role="group" aria-label="Exemplos de ramos"></div>
+        <p class="obs" id="ramo-texto" aria-live="polite"></p>
+        <a class="botao" id="ramo-botao" href="#monte">Montar para pet shop</a>
+        </div>
+      </div>
+    </section>
+  </div>
 
   <section class="segmentos" id="segmentos">
-    <h2>Segmentos atendidos</h2>
+    <h2 class="sobe">Segmentos atendidos</h2>
     <table>
       <thead><tr><th scope="col">Segmento</th><th scope="col">O que o sistema controla</th><th scope="col">Situação</th></tr></thead>
       <tbody>
         <tr><th scope="row"><a href="#posto">Posto de combustível</a></th><td>Pista, tanques, loja, caixa por turno e contas</td><td>Em fase piloto</td></tr>
         <tr><th scope="row"><a href="#academia">Academia</a></th><td>Alunos, planos, turmas, presença e mensalidades</td><td>Em fase piloto</td></tr>
         <tr><th scope="row"><a href="#mercado">Supermercado</a></th><td>PDV, estoque, validade e reposição</td><td>Desenvolvido por encomenda</td></tr>
-        <tr><th scope="row"><a href="#petshop">Pet shop</a></th><td>Agenda de banho e tosa, ficha do animal e estoque</td><td>Desenvolvido por encomenda</td></tr>
-        <tr><th scope="row"><a href="#sushi">Sushi</a></th><td>Pedidos do salão e da entrega, cozinha e insumos</td><td>Desenvolvido por encomenda</td></tr>
-        <tr><th scope="row"><a href="#personalizado">Sistema personalizado</a></th><td>A rotina da sua empresa, em qualquer ramo</td><td>Desenvolvido por encomenda</td></tr>
+        <tr><th scope="row"><a href="#ramos">Pet shop</a></th><td>Agenda de banho e tosa, ficha do animal e estoque</td><td>Desenvolvido por encomenda</td></tr>
+        <tr><th scope="row"><a href="#ramos">Sushi</a></th><td>Pedidos do salão e da entrega, cozinha e insumos</td><td>Desenvolvido por encomenda</td></tr>
+        <tr><th scope="row"><a href="#monte">Sistema personalizado</a></th><td>A rotina da sua empresa, em qualquer ramo</td><td>Desenvolvido por encomenda</td></tr>
       </tbody>
     </table>
-  </section>
-
-  <section class="produto" id="posto">
-    <div class="produto-texto">
-      <h2>Posto de combustível</h2>
-      <p>O PDV, o tanque e o caixa ficam na mesma conta. Se faltou dinheiro, a diferença aparece no fechamento daquele turno, e não no fim do mês.</p>
-      <h3>Disponível no piloto</h3>
+    <div class="situacao">
+      <div><h3>Posto: disponível no piloto</h3>
       <ul>
         <li>PDV da pista, da loja e da troca de óleo</li>
         <li>Abertura e fechamento de caixa por turno</li>
@@ -93,21 +198,8 @@
         <li>Livro de conferência dos combustíveis (LMC)</li>
         <li>Cópia de segurança diária</li>
       </ul>
-      <h3>Ainda em teste</h3>
-      <p class="teste">Nota fiscal, cobrança na maquininha e leitura automática das bombas.</p>
-    </div>
-    <div class="produto-telas">
-      <figure><img src="imagens/painel.png" width="1057" height="414" loading="lazy" alt="Faturamento do dia separado por pista, conveniência e troca de óleo"><figcaption>Faturamento do dia, separado por setor.</figcaption></figure>
-      <figure><img src="imagens/pagamento.png" width="560" height="444" loading="lazy" alt="Pagamento de uma venda dividido entre cartão de crédito e Pix"><figcaption>Uma venda paga em duas formas, registrada no caixa.</figcaption></figure>
-      <figure><img src="imagens/caixa-diferenca.png" width="560" height="184" loading="lazy" alt="Fechamento de caixa com valor esperado, contado e diferença"><figcaption>Esperado, contado e a diferença do turno.</figcaption></figure>
-    </div>
-  </section>
-
-  <section class="produto inverso" id="academia">
-    <div class="produto-texto">
-      <h2>Academia</h2>
-      <p>O aluno costuma faltar antes de cancelar. O sistema mostra quem parou de vir, com o motivo do alerta, enquanto ainda dá tempo de chamar a pessoa de volta.</p>
-      <h3>Disponível no piloto</h3>
+      <h3>Ainda em teste</h3><p class="teste">Nota fiscal, cobrança na maquininha e leitura automática das bombas.</p></div>
+      <div><h3>Academia: disponível no piloto</h3>
       <ul>
         <li>Cadastro de alunos, com importação de planilha</li>
         <li>Planos, matrículas e mensalidades</li>
@@ -116,79 +208,31 @@
         <li>QR de Pix na cobrança, com baixa feita pela equipe</li>
         <li>Perfis de acesso: recepção e instrutor não veem o faturamento</li>
       </ul>
-      <h3>Ainda não disponível</h3>
-      <p class="teste">Envio automático pelo WhatsApp, baixa automática de Pix e aplicativo do aluno.</p>
-    </div>
-    <div class="produto-telas">
-      <figure><picture><source media="(max-width: 700px)" srcset="imagens/academia-financeiro-celular.png"><img src="imagens/academia-financeiro.png" width="1920" height="1200" loading="lazy" alt="Financeiro da academia: faturamento, recebido, a receber, inadimplência e lista de cobranças"></picture><figcaption>Cobranças do mês e resultado da academia.</figcaption></figure>
+      <h3>Ainda não disponível</h3><p class="teste">Envio automático pelo WhatsApp, baixa automática de Pix e aplicativo do aluno.</p></div>
     </div>
   </section>
 
-  <section class="encomenda" id="ramos">
-    <h2>Desenvolvidos por encomenda</h2>
-    <p class="intro">Para estes segmentos ainda não há um produto pronto. O sistema é construído com o cliente, a partir da rotina dele.</p>
-    <dl>
-      <div id="mercado"><dt>Supermercado</dt><dd>Cada venda no PDV desconta do estoque. A lista de compras parte do que está acabando e do que vai vencer.</dd></div>
-      <div id="petshop"><dt>Pet shop</dt><dd>Agenda de banho e tosa, ficha de cada animal com o nome do dono e estoque de ração e produtos.</dd></div>
-      <div id="sushi"><dt>Sushi</dt><dd>Pedidos do salão e da entrega na mesma fila, custo de cada combinado e peixe controlado pela validade.</dd></div>
-      <div id="personalizado"><dt>Sistema personalizado</dt><dd>Sua empresa é de outro ramo? Oficina, clínica, salão ou loja: descreva a rotina e avaliamos o sistema com você.</dd></div>
-    </dl>
-  </section>
-
-  <section class="sistema" id="sistema">
-    <h2>Demonstração: como funciona um sistema de gestão</h2>
-    <p class="intro">Um sistema de gestão registra cada venda e faz as contas a partir dela. Faça uma venda no PDV e veja o que muda no estoque, no caixa e no painel.</p>
-    <div class="janela-sis">
-      <div class="sis-barra"><b>Loja de exemplo</b><span>Demonstração com dados fictícios</span></div>
-      <div class="sis-corpo">
-        <div class="sis-menu" id="sis-menu" role="group" aria-label="Módulos do sistema"></div>
-        <div class="sis-conteudo">
-          <h3 id="sis-titulo"></h3>
-          <p id="sis-para"></p>
-          <div class="sis-tela" id="sis-tela"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="conta" id="conta">
-    <div>
-      <h2>Quanto custa não ter controle</h2>
-      <p>Troco errado, produto que saiu sem registro, fiado esquecido. Informe a sua estimativa e veja o total no ano.</p>
-    </div>
-    <div class="conta-campos">
-      <label for="falta">Perda por dia, na sua estimativa <output id="falta-valor" for="falta"></output></label>
-      <input type="range" id="falta" min="5" max="200" step="5" value="20">
-      <label for="dias">Dias abertos por semana <output id="dias-valor" for="dias"></output></label>
-      <input type="range" id="dias" min="1" max="7" step="1" value="6">
-    </div>
-    <div class="conta-res" aria-live="polite">
-      <p><b id="conta-ano"></b> por ano, ou <span id="conta-mes"></span> por mês</p>
-      <p class="menor">O sistema não devolve esse dinheiro sozinho. Ele mostra em que turno e em que venda a diferença apareceu.</p>
-    </div>
-  </section>
-
-  <section class="como" id="como">
-    <h2>Como trabalhamos</h2>
+  <section class="porque" id="como">
+    <h2 class="sobe">Como trabalhamos</h2>
     <ol>
-      <li><h3>Conversa</h3><p>Você descreve a rotina da empresa e o que mais dá trabalho hoje.</p></li>
-      <li><h3>Desenho</h3><p>Definimos com você os módulos, as telas e o que cada pessoa pode ver.</p></li>
-      <li><h3>Desenvolvimento</h3><p>O sistema é construído a partir desse desenho, começando pelo mais urgente.</p></li>
-      <li><h3>Uso e ajuste</h3><p>A equipe começa a usar, aponta o que não ficou claro e a tela é corrigida.</p></li>
+      <li><b>Conversa.</b> Você conta pelo WhatsApp como é o seu dia e o que mais dá trabalho.</li>
+      <li><b>Desenho.</b> Definimos com você os módulos, as telas e quem pode ver o quê.</li>
+      <li><b>Desenvolvimento.</b> O sistema é construído a partir desse desenho, começando pelo mais urgente.</li>
+      <li><b>Ajuste.</b> A sua equipe usa, aponta o que não ficou bom, e a tela muda.</li>
     </ol>
   </section>
 
   <section class="sobre" id="sobre">
-    <h2>A empresa</h2>
     <div>
-      <p class="lide">A Firmesoft desenvolve sistemas de gestão para empresas que atendem o público todos os dias. Você fala direto com quem desenvolve, da primeira conversa ao último ajuste.</p>
-      <dl>
+      <img src="imagens/logo/logo-fundo-escuro.svg" width="502" height="100" alt="Firmesoft">
+      <p class="lide sobe">A Firmesoft desenvolve sistemas de gestão para empresas que atendem o público todos os dias. Você fala direto com quem desenvolve, da primeira conversa ao último ajuste.</p>
+    </div>
+    <dl>
         <div><dt>Segurança dos dados</dt><dd>No sistema de academia, os dados de cada empresa ficam separados, as senhas são guardadas embaralhadas e as alterações importantes ficam registradas.</dd></div>
         <div><dt>LGPD</dt><dd>No sistema de academia, o proprietário pode baixar todos os dados de um aluno e apagar a identificação dele quando for pedido.</dd></div>
         <div><dt>Treinamento</dt><dd>O sistema de posto tem 13 aulas em vídeo, separadas por função: frentista, gerente e dono.</dd></div>
         <div><dt>Clareza sobre o que está pronto</dt><dd>Cada sistema traz nesta página o que já funciona e o que ainda está em teste.</dd></div>
       </dl>
-    </div>
   </section>
 
   <section class="duvidas">
@@ -204,38 +248,40 @@
   </section>
 
   <section class="monte" id="monte">
-    <div>
-      <h2>Solicite uma conversa</h2>
-      <p>Informe o ramo e o que você quer controlar. O pedido abre no WhatsApp já escrito, e você confere antes de enviar.</p>
+    <div class="monte-texto">
+      <h2>Monte o seu sistema</h2>
+      <p>Escolha os módulos que você quer. Cada um entra no desenho, e no final a sua ideia chega pronta no nosso WhatsApp.</p>
+      <div class="pecas" id="pecas" role="group" aria-label="Módulos do sistema"></div>
+      <form id="pedido">
+        <label for="ramo">Qual é o seu negócio?</label>
+        <input id="ramo" name="ramo" type="text" maxlength="60" autocomplete="off" placeholder="Pet shop, sushi, oficina">
+        <button class="botao" type="submit">Mandar minha ideia no WhatsApp</button>
+        <p id="resumo" aria-live="polite"></p>
+      </form>
     </div>
-    <form id="pedido">
-      <label for="ramo">Ramo da empresa</label>
-      <input id="ramo" name="ramo" type="text" maxlength="60" autocomplete="off" list="lista-ramos" placeholder="Por exemplo, supermercado">
-      <datalist id="lista-ramos"><option value="Posto de combustível"><option value="Academia"><option value="Supermercado"><option value="Pet shop"><option value="Sushi"></datalist>
-      <fieldset id="pecas"><legend>O que você quer controlar</legend></fieldset>
-      <button class="botao" type="submit">Continuar no WhatsApp</button>
-      <p id="resumo" role="status"></p>
-    </form>
+    <div class="obra" aria-hidden="true">
+      <p class="obra-nome" id="obra-nome">Seu negócio</p>
+      <div class="efe" id="efe"></div>
+    </div>
   </section>
 
   <section class="contato" id="contato">
-    <h2>Contato</h2>
+    <div class="borda" id="borda" aria-hidden="true"></div>
+    <h2>Conte o que dá mais trabalho hoje</h2>
     <ul>
       <li><a data-contato="whatsapp"><span>WhatsApp</span><b data-valor></b></a></li>
-      <li><a data-contato="email"><span>E-mail</span><b data-valor></b></a></li>
       <li><a data-contato="instagram"><span>Instagram</span><b data-valor></b></a></li>
+      <li><a data-contato="email"><span>E-mail</span><b data-valor></b></a></li>
     </ul>
   </section>
 </main>
 
-<footer>
-  <img src="imagens/logo/logo-fundo-claro.svg" width="502" height="100" alt="Firmesoft">
-  <nav aria-label="Rodapé"><a href="#posto">Posto de combustível</a><a href="#academia">Academia</a><a href="#mercado">Supermercado</a><a href="#petshop">Pet shop</a><a href="#sushi">Sushi</a><a href="#personalizado">Sistema personalizado</a><a href="#sobre">A empresa</a></nav>
-  <p class="privacidade">Este site registra as visitas sem cookies, e o registro não guarda nome nem IP. Ele anota de onde a visita veio, as partes vistas e os cliques nos contatos. O código no fim da mensagem de WhatsApp liga essa visita à nossa conversa, e você pode apagá-lo antes de enviar. Os registros somem depois de 12 meses.</p>
-</footer>
+<footer><img src="imagens/logo/logo-fundo-escuro.svg" width="502" height="100" alt="Firmesoft">
+  <nav aria-label="Rodapé"><a href="#posto">Posto</a><a href="#academia">Academia</a><a href="#mercado">Supermercado</a><a href="#ramos">Pet shop e sushi</a><a href="#monte">Sistema personalizado</a><a href="#sobre">A empresa</a></nav>
+  <p class="privacidade">Este site registra as visitas sem cookies, e o registro não guarda nome nem IP. Ele anota de onde a visita veio, as partes vistas e os cliques nos contatos. O código no fim da mensagem de WhatsApp liga essa visita à nossa conversa, e você pode apagá-lo antes de enviar. Os registros somem depois de 12 meses.</p></footer>
 <script src="contatos.js"></script>
-<script src="sistema.js?v=5"></script>
-<script src="movimento.js?v=5"></script>
-<script src="visitas.js?v=5"></script>
+<script src="sistema.js?v=6"></script>
+<script src="movimento.js?v=6"></script>
+<script src="visitas.js?v=6"></script>
 </body>
 </html>

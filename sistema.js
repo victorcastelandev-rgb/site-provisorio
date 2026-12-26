@@ -150,6 +150,9 @@
     var f = +falta.value, d = +dias.value, ano = f * d * 52, inteiro = function (n) { return "R$ " + Math.round(n).toLocaleString("pt-BR"); };
     $("#falta-valor").textContent = inteiro(f); $("#dias-valor").textContent = d + " dias";
     $("#conta-mes").textContent = inteiro(ano / 12); $("#conta-ano").textContent = inteiro(ano);
+    var q = $("#conta-pixels"), n = Math.min(120, Math.max(1, Math.round(ano / 624)));
+    while (q.children.length < 120) q.appendChild(cria("i"));
+    for (var i = 0; i < 120; i++) q.children[i].className = i < n ? "foi" : "";
   }
   falta.addEventListener("input", conta); dias.addEventListener("input", conta); conta();
 })();
