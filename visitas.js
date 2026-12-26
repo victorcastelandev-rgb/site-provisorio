@@ -37,8 +37,8 @@
   function passo(tipo, detalhe) { pronta.then(function () { enviar({ p_tipo: tipo, p_detalhe: detalhe || null }); }); }
 
   // Partes do site que a pessoa parou para ver (pelo menos 3 segundos na tela)
-  var partes = { posto: "Posto", mercado: "Supermercado", medida: "Sob medida",
-    como: "Como trabalhamos", sobre: "Sobre a empresa", contato: "Contato" };
+  var partes = { sistema: "Sistema", segmentos: "Para quem é",
+    como: "Implantação", sobre: "Sobre a empresa", duvidas: "Dúvidas", contato: "Contato" };
   var vistas = (guardar(sessao, "vistas") || "").split(","), relogios = {};
   if ("IntersectionObserver" in window) {
     var olho = new IntersectionObserver(function (lista) {

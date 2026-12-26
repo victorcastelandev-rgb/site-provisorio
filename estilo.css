@@ -52,25 +52,22 @@ section { padding: clamp(64px, 9vh, 112px) var(--lado); }
 .cabeca { max-width: 44em; margin-bottom: 48px; }
 .cabeca p { margin-top: 16px; font-size: 1.2rem; }
 
-/* Telas do sistema */
-.tela-grande img { width: 100%; border: 1px solid var(--risco); border-radius: 6px; box-shadow: 0 24px 48px -28px rgba(12, 27, 51, .45); }
-figcaption { margin-top: 16px; max-width: 46em; }
-.recurso { display: grid; grid-template-columns: 1fr 1.6fr; gap: clamp(24px, 6vw, 96px); align-items: center; padding: 48px 0; border-bottom: 1px solid var(--risco); }
-.tela-grande { margin-bottom: 24px; }
-.recurso h3 { margin-bottom: 10px; }
-.recurso img { justify-self: center; border: 1px solid var(--risco); border-radius: 6px; box-shadow: 0 18px 36px -26px rgba(12, 27, 51, .5); }
-.legenda { margin-top: 16px; font-size: .95rem; }
+/* Módulos: escolha à esquerda, problema resolvido e tela real */
+.modulos-abas { display: flex; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid var(--risco); padding-bottom: 20px; }
+.modulos-abas button { font: 600 1rem/1.2 "Libre Franklin", Arial, sans-serif; color: var(--tinta); background: #fff; border: 1px solid var(--risco); border-radius: 4px; padding: 13px 22px; cursor: pointer; }
+.modulos-abas button:hover { border-color: var(--tinta); }
+.modulos-abas [aria-pressed="true"] { background: var(--tinta); border-color: var(--tinta); color: #fff; }
+.modulo { display: grid; grid-template-columns: 1fr 1.7fr; gap: clamp(24px, 4vw, 64px); align-items: center; padding-top: 36px; }
+.modulo[hidden] { display: none; }
+.modulo h3 { font-size: 1.6rem; margin-bottom: 14px; }
+.modulo ul { margin-top: 22px; }
+.modulo li { padding: 11px 0; border-top: 1px solid var(--risco); color: var(--tinta); font-weight: 500; }
+.palco { display: grid; place-items: center; min-height: 500px; padding: clamp(16px, 2.5vw, 32px); background: var(--papel); border-radius: 8px; }
+.palco img { max-height: 460px; width: auto; border: 1px solid var(--risco); border-radius: 6px; box-shadow: 0 20px 40px -28px rgba(12, 27, 51, .5); }
+.legenda { margin-top: 24px; font-size: .95rem; }
 
-.situacao { display: grid; grid-template-columns: 1fr 1fr; gap: 40px clamp(32px, 6vw, 96px); margin-top: 72px; }
-.situacao h3 { margin-bottom: 8px; }
-.situacao li { padding: 11px 0; border-bottom: 1px solid var(--risco); }
-.situacao .botao { margin-top: 28px; }
-
-.colunas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-bottom: 44px; }
-.colunas div { border-top: 3px solid var(--tinta); padding-top: 18px; }
-.colunas dt { font-weight: 600; font-size: 1.2rem; margin-bottom: 6px; }
-.colunas dd { margin: 0; }
-
+.ramos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 32px; margin-bottom: 40px; }
+.ramos li { border-top: 3px solid var(--tinta); padding: 16px 0 26px; color: var(--tinta); font-weight: 600; font-size: 1.2rem; }
 
 /* Como trabalhamos: as etapas são uma sequência, por isso numeradas */
 #como { background: var(--fundo2); }
@@ -105,16 +102,13 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
   :root { --alto: 62px; }
   .marca img { width: 148px; }
   .botao.menor { font-size: .9rem; padding: 9px 12px; }
-  .abertura, .recurso, .situacao, .dupla, .contato { grid-template-columns: minmax(0, 1fr); }
+  .abertura, .modulo, .dupla, .contato { grid-template-columns: minmax(0, 1fr); }
   .abertura { min-height: 0; max-height: none; gap: 24px; padding-top: 28px; }
   #efe { order: -1; justify-self: center; max-width: 220px; }
-  .colunas, .etapas { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .recurso { padding: 36px 0; }
+  .etapas { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .ramos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+  .palco { min-height: 0; padding: 12px; }
   .contato li a { flex-direction: column; gap: 2px; }
   .contato li b { text-align: left; }
-}
-@media (max-width: 700px) {
-  /* a tela larga fica legível no celular: mostra a parte principal */
-  .tela-grande img { aspect-ratio: 4 / 5; object-fit: cover; object-position: 13% top; }
 }
 @media (max-width: 389px) { .topo { gap: 12px; } .marca img { width: 132px; } .topo .botao { white-space: nowrap; padding: 9px 10px; } }
