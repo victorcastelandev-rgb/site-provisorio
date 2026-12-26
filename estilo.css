@@ -67,19 +67,10 @@ figcaption { margin-top: 16px; max-width: 46em; }
 .situacao .botao { margin-top: 28px; }
 
 .colunas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-bottom: 44px; }
-.colunas.tres { grid-template-columns: repeat(3, 1fr); margin-bottom: 0; }
 .colunas div { border-top: 3px solid var(--tinta); padding-top: 18px; }
 .colunas dt { font-weight: 600; font-size: 1.2rem; margin-bottom: 6px; }
 .colunas dd { margin: 0; }
 
-.visor-abas { display: flex; gap: 28px; border-bottom: 1px solid var(--risco); margin-bottom: 20px; }
-.visor-abas button { font: 600 1.05rem/1.3 "Libre Franklin", Arial, sans-serif; color: var(--cinza); background: none; border: 0; border-bottom: 3px solid transparent; padding: 0 0 12px; cursor: pointer; }
-.visor-abas button:hover { color: var(--tinta); }
-.visor-abas [aria-pressed="true"] { color: var(--tinta); border-color: var(--verde2); }
-.visor-telas { aspect-ratio: 1920 / 1200; overflow: hidden; border: 1px solid var(--risco); border-radius: 6px; }
-.visor-telas picture { display: block; height: 100%; }
-.visor-telas picture[hidden] { display: none; }
-.visor-telas img { width: 100%; height: 100%; object-fit: cover; object-position: left top; }
 
 /* Como trabalhamos: as etapas são uma sequência, por isso numeradas */
 #como { background: var(--fundo2); }
@@ -117,13 +108,12 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
   .abertura, .recurso, .situacao, .dupla, .contato { grid-template-columns: minmax(0, 1fr); }
   .abertura { min-height: 0; max-height: none; gap: 24px; padding-top: 28px; }
   #efe { order: -1; justify-self: center; max-width: 220px; }
-  .colunas, .colunas.tres, .etapas { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .colunas, .etapas { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .recurso { padding: 36px 0; }
   .contato li a { flex-direction: column; gap: 2px; }
   .contato li b { text-align: left; }
 }
 @media (max-width: 700px) {
-  .visor-telas { aspect-ratio: 390 / 500; }
   /* a tela larga fica legível no celular: mostra a parte principal */
   .tela-grande img { aspect-ratio: 4 / 5; object-fit: cover; object-position: 13% top; }
 }

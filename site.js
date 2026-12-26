@@ -24,12 +24,6 @@
     }
   });
 
-  /* ---------- Telas da academia ---------- */
-  var abas = $$("#visor-abas button"), fotos = $$("#visor-telas picture");
-  abas.forEach(function (b, n) {
-    b.addEventListener("click", function () { abas.forEach(function (x, m) { x.setAttribute("aria-pressed", m === n); fotos[m].hidden = m !== n; }); });
-  });
-
   /* ---------- O F da logo, montado uma vez na abertura ---------- */
   var tela = document.getElementById("efe"), ctx = tela.getContext("2d");
   var BRANCO = "#fff", VERDE = "#35e08a", VERDE2 = "#17965a", LADO = 16, DURA = 1700;
