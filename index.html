@@ -21,7 +21,7 @@
 <link rel="icon" href="imagens/logo/icone-pequeno.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="imagens/logo/icone-180.png">
 <meta name="theme-color" content="#081426">
-<link rel="stylesheet" href="estilo.css?v=11">
+<link rel="stylesheet" href="estilo.css?v=12">
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -47,20 +47,20 @@
       <p class="frase">A Firmesoft faz o sistema de gestão da sua empresa, do jeito que ela já trabalha. Abre no navegador.</p>
       <div class="botoes">
         <a class="botao" data-contato="whatsapp">Agendar demonstração</a>
-        <a class="botao vazado" href="#problema">Ver como funciona</a>
+        <a class="botao vazado" href="#dia">Ver como funciona</a>
       </div>
     </div>
     <canvas id="efe" width="640" height="560" aria-hidden="true"></canvas>
   </section>
 
-  <section class="painel branco" id="problema" data-nome="O problema">
-    <h2>Já aconteceu na sua empresa?</h2>
+  <section class="painel branco" id="dia" data-nome="O seu dia">
+    <h2>O seu dia fica mais tranquilo</h2>
     <ul class="cenas">
-      <li><h3>O caixa não bateu</h3><p>O turno acabou, faltou dinheiro e cada um conta uma história.</p></li>
-      <li><h3>O produto acabou</h3><p>Você só descobriu quando o cliente pediu. Ele comprou no vizinho.</p></li>
-      <li><h3>O fiado sumiu</h3><p>Estava anotado no caderno. Agora ninguém acha a página.</p></li>
+      <li><h3>Caixa conferido</h3><p>O turno termina e você já sabe como o caixa fechou.</p></li>
+      <li><h3>Produto na prateleira</h3><p>A lista de compras fica pronta antes de o cliente pedir.</p></li>
+      <li><h3>Tudo anotado</h3><p>Cada venda a prazo fica guardada, com nome, data e valor.</p></li>
     </ul>
-    <p class="fecho">O sistema mostra o que aconteceu, em que dia e em que turno. Veja como, parte por parte.</p>
+    <p class="fecho">O sistema cuida do registro e das contas. Veja como, parte por parte.</p>
   </section>
 
   <section class="painel papel lado" id="vendas" data-nome="Vendas">
@@ -118,29 +118,34 @@
 
   <section class="painel escuro" id="posto" data-nome="Posto de combustível">
     <div class="cabeca">
-      <h2>No posto, você sabe em quantos dias o tanque acaba</h2>
+      <h2>No posto, você sabe a hora certa de pedir combustível</h2>
       <p class="frase">O sistema olha a saída de cada combustível, desconta o prazo do fornecedor e diz até quando fazer o pedido.</p>
     </div>
-    <figure><div class="recorte r-previsao"><img src="imagens/posto-previsao.png" width="1262" height="650" loading="lazy" alt="Previsão do diesel S10: acaba em 2,4 dias, com a data limite do pedido e a saída por dia"></div></figure>
+    <figure><div class="recorte r-previsao"><img src="imagens/posto-previsao.png" width="1262" height="650" loading="lazy" alt="Previsão do diesel S10: data para fazer o pedido, 11.960 litros no tanque e a saída de cada dia"></div>
+    <figcaption>Exemplo com o diesel S10.</figcaption></figure>
     <ul class="fatos">
       <li><h3>Pista, loja e troca de óleo</h3><p>O faturamento de cada uma aparece separado.</p></li>
-      <li><h3>Frota e venda a prazo</h3><p>Quanto cada empresa abasteceu e ainda deve.</p></li>
+      <li><h3>Frota e venda a prazo</h3><p>Quanto cada empresa abasteceu e o que tem a pagar.</p></li>
       <li><h3>Livro de conferência</h3><p>O que devia ter no tanque ao lado do que foi medido.</p></li>
     </ul>
   </section>
 
   <section class="painel papel lado" id="academia" data-nome="Academia">
     <div>
-      <h2>Na academia, você fala com o aluno antes de ele cancelar</h2>
-      <p class="frase">O sistema mostra quem parou de vir, explica o motivo e já sugere a mensagem.</p>
+      <h2>Na academia, você acompanha o crescimento mês a mês</h2>
+      <p class="frase">Alunos, matrículas e mensalidades aparecem ao lado do mês anterior.</p>
       <ul class="pontos">
+        <li>Mensagem pronta para chamar de volta quem está sem vir</li>
         <li>Mensalidade com QR de Pix</li>
         <li>Presença na recepção ou por QR Code</li>
         <li>Turmas com vaga, reserva e chamada</li>
-        <li>A recepção não vê o seu faturamento</li>
       </ul>
     </div>
-    <figure><div class="recorte r-retencao"><img src="imagens/academia-retencao.png" width="1920" height="1200" loading="lazy" alt="Alunos em risco, com os dias sem comparecer e uma mensagem sugerida para cada um"></div></figure>
+    <figure class="pilha">
+      <div class="recorte r-alunos"><img src="imagens/academia-painel.png" width="1920" height="1200" loading="lazy" alt="160 alunos ativos, 15,9% a mais que no mês anterior, e 24 novas matrículas, 33,3% a mais"></div>
+      <div class="recorte r-receita"><img src="imagens/academia-painel.png" width="1920" height="1200" loading="lazy" alt="Faturamento de 25.263 reais, 16,9% a mais que no mês anterior, e receita recebida de 24.643 reais, 20,2% a mais"></div>
+      <figcaption>Exemplo com dados fictícios.</figcaption>
+    </figure>
   </section>
 
   <section class="painel branco" id="ramos" data-nome="Outros ramos">
@@ -181,7 +186,7 @@
       </div>
       <div>
         <h3>Academia</h3>
-        <ul class="sim"><li>Alunos, planos e matrículas</li><li>Mensalidades com QR de Pix</li><li>Presença, turmas e reservas</li><li>Aviso de alunos sumidos</li><li>Importação da lista de alunos</li></ul>
+        <ul class="sim"><li>Alunos, planos e matrículas</li><li>Mensalidades com QR de Pix</li><li>Presença, turmas e reservas</li><li>Lista de quem está sem vir</li><li>Importação da lista de alunos</li></ul>
         <p><b>Ainda não tem:</b> baixa automática do Pix, envio automático pelo WhatsApp e aplicativo do aluno.</p>
       </div>
     </div>
@@ -223,9 +228,9 @@
     <a href="#como">Como funciona</a>
     <a href="#duvidas">Dúvidas</a>
   </nav>
-  <p class="privacidade">Este site registra as visitas sem cookies, e o registro não guarda nome nem IP. Ele anota de onde a visita veio, as partes vistas e os cliques nos contatos. O código no fim da mensagem de WhatsApp liga essa visita à nossa conversa, e você pode apagá-lo antes de enviar. Os registros somem depois de 12 meses.</p></footer>
-<script src="contatos.js?v=11"></script>
-<script src="site.js?v=11"></script>
-<script src="visitas.js?v=11"></script>
+  <p class="privacidade">Este site registra as visitas sem cookies, e o registro não guarda nome nem IP. Ele anota de onde a visita veio, as partes vistas e os cliques nos contatos. Os registros somem depois de 12 meses.</p></footer>
+<script src="contatos.js?v=12"></script>
+<script src="site.js?v=12"></script>
+<script src="visitas.js?v=12"></script>
 </body>
 </html>

@@ -9,7 +9,7 @@
   var mail = (c.email || "").trim(), local = zap.replace(/^55/, "");
   var dados = {
     instagram: ig && { href: "https://www.instagram.com/" + encodeURIComponent(ig) + "/", texto: "@" + ig },
-    whatsapp: zap && { href: "https://wa.me/" + zap + "?text=" + encodeURIComponent("Olá! Vim pelo site da Firmesoft."), texto: "(" + local.slice(0, 2) + ") " + local.slice(2, -4) + "-" + local.slice(-4) },
+    whatsapp: zap && { href: "https://wa.me/" + zap + "?text=" + encodeURIComponent("Olá, vim pela Firmesoft."), texto: "(" + local.slice(0, 2) + ") " + local.slice(2, -4) + "-" + local.slice(-4) },
     email: mail && { href: "mailto:" + mail, texto: mail }
   };
   $$("[data-contato]").forEach(function (a) {

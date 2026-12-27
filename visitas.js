@@ -1,6 +1,6 @@
 // CONTADOR DE VISITAS
 // Registra visitas sem cookie, e o registro não guarda nome nem IP. Cada visita recebe um código de 6 letras,
-// que vai no fim da mensagem de WhatsApp para o CRM saber o que a pessoa olhou.
+// usado só no registro: não vai na mensagem de WhatsApp (pedido de 27/12/2026).
 // Para não contar as suas próprias visitas, abra o site uma vez com #nao-contar no fim do endereço.
 (function () {
   var URL_BANCO = "https://skzuiudskvknfixhqozb.supabase.co/rest/v1/rpc/registrar_visita";
@@ -38,7 +38,7 @@
   function passo(tipo, detalhe) { pronta.then(function () { enviar({ p_tipo: tipo, p_detalhe: detalhe || null }); }); }
 
   // Partes do site que a pessoa parou para ver (pelo menos 3 segundos na tela)
-  var partes = { problema: "O problema", vendas: "Vendas", caixa: "Caixa", estoque: "Estoque", financeiro: "Financeiro",
+  var partes = { dia: "O seu dia", vendas: "Vendas", caixa: "Caixa", estoque: "Estoque", financeiro: "Financeiro",
     posto: "Posto", academia: "Academia", ramos: "Outros ramos", como: "Como funciona", situacao: "O que já funciona",
     duvidas: "Dúvidas", contato: "Contato" };
   var vistas = (guardar(sessao, "vistas") || "").split(","), relogios = {};
@@ -54,11 +54,9 @@
     Object.keys(partes).forEach(function (id) { var e = document.getElementById(id); if (e) olho.observe(e); });
   }
 
-  // Cliques nos contatos. O código entra no fim da mensagem do WhatsApp.
-  var final = " (código " + codigo + ")";
+  // Cliques nos contatos. O código da visita não aparece para o cliente.
   document.querySelectorAll("[data-contato]").forEach(function (a) {
     var tipo = a.dataset.contato;
-    if (tipo === "whatsapp" && a.href) a.href += encodeURIComponent(final);
     a.addEventListener("click", function () { if (a.href) passo(tipo); });
   });
 })();
