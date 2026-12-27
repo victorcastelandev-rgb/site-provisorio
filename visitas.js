@@ -39,7 +39,7 @@
 
   // Partes do site que a pessoa parou para ver (pelo menos 3 segundos na tela)
   var partes = { dia: "O seu dia", vendas: "Vendas", caixa: "Caixa", estoque: "Estoque", financeiro: "Financeiro",
-    posto: "Posto", academia: "Academia", ramos: "Outros ramos", como: "Como funciona", situacao: "O que já funciona",
+    posto: "Posto", academia: "Academia", ramos: "Outros ramos", monte: "Monte o seu", como: "Como funciona", situacao: "O que já funciona",
     duvidas: "Dúvidas", contato: "Contato" };
   var vistas = (guardar(sessao, "vistas") || "").split(","), relogios = {};
   if ("IntersectionObserver" in window) {
@@ -57,6 +57,6 @@
   // Cliques nos contatos. O código da visita não aparece para o cliente.
   document.querySelectorAll("[data-contato]").forEach(function (a) {
     var tipo = a.dataset.contato;
-    a.addEventListener("click", function () { if (a.href) passo(tipo); });
+    a.addEventListener("click", function () { if (!a.href) return; if (a.dataset.montou) passo("montou", a.dataset.montou.slice(0, 120)); passo(tipo); });
   });
 })();

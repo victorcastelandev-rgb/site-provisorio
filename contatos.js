@@ -3,5 +3,6 @@
 window.CONTATOS = {
   instagram: "victorcastelan.dev", // só o nome de usuário, sem @
   whatsapp: "5524999667170",       // 55 + DDD + número, só números
-  email: "contato@firmesoft.com"
+  email: "contato@firmesoft.com",
+  linkedin: ""                     // link completo, ex.: https://www.linkedin.com/company/nome. Vazio, o ícone não aparece
 };
