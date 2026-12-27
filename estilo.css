@@ -66,7 +66,7 @@ figcaption { margin-top: 16px; font-size: .95rem; }
 .recorte { position: relative; overflow: hidden; aspect-ratio: var(--l) / var(--a); border-radius: 6px; }
 .recorte img { position: absolute; max-width: none; width: calc(var(--i) / var(--l) * 100%); left: calc(var(--x) / var(--l) * -100%); top: calc(var(--y) / var(--a) * -100%); }
 .r-estoque { --i: 1058; --x: 0; --y: 318; --l: 1058; --a: 206; background: #e5e2ee; }
-.r-financeiro { --i: 1920; --x: 388; --y: 232; --l: 1490; --a: 406; background: #f6f7f9; }
+.r-financeiro { --i: 1920; --x: 388; --y: 232; --l: 750; --a: 406; background: #f6f7f9; }
 .r-previsao { --i: 1262; --x: 88; --y: 178; --l: 1092; --a: 410; }
 .r-retencao { --i: 1920; --x: 386; --y: 584; --l: 988; --a: 574; }
 
@@ -76,7 +76,7 @@ figcaption { margin-top: 16px; font-size: .95rem; }
 .conta dd { margin: 0; font-size: clamp(1.5rem, 2.6vw, 2.2rem); font-weight: 600; color: var(--fundo); white-space: nowrap; }
 .conta .total { border-top: 3px solid var(--fundo); }
 .conta .total dt { font-size: 1.4rem; font-weight: 600; }
-.conta .total dd { font-size: clamp(2.6rem, 6vw, 5.2rem); line-height: 1.1; letter-spacing: -.04em; }
+.conta .total dd { font-size: clamp(2rem, 6vw, 5.2rem); line-height: 1.1; letter-spacing: -.04em; }
 
 .nota { font-size: .95rem; margin-top: 12px; }
 .fatos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px clamp(28px, 4vw, 64px); }
@@ -144,7 +144,6 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
 /* No celular, cada recorte fecha mais para a letra continuar legível */
 @media (max-width: 600px) {
   .r-estoque { --l: 440; }
-  .r-financeiro { --l: 750; --a: 406; }
   .r-previsao { --l: 500; --a: 112; }
   .r-retencao { --l: 486; }
 }
