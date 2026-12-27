@@ -24,11 +24,23 @@
     }
   });
 
-  /* ---------- Módulos do sistema ---------- */
-  var abas = $$("#abas button"), paineis = $$("#paineis .modulo");
-  abas.forEach(function (b, n) {
-    b.addEventListener("click", function () { abas.forEach(function (x, m) { x.setAttribute("aria-pressed", m === n); paineis[m].hidden = m !== n; }); });
+  /* ---------- Trilho: mostra em qual painel a pessoa está ---------- */
+  var trilho = document.getElementById("trilho"), paineis = $$(".painel");
+  var barras = paineis.map(function (p) {
+    var a = document.createElement("a"), nome = document.createElement("span");
+    a.href = "#" + p.id; nome.textContent = p.dataset.nome; a.append(nome); trilho.append(a);
+    return a;
   });
+  if ("IntersectionObserver" in window) {
+    var olho = new IntersectionObserver(function (lista) {
+      lista.forEach(function (x) {
+        if (!x.isIntersecting) return;
+        barras.forEach(function (b, n) { if (paineis[n] === x.target) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
+        trilho.classList.toggle("claro", x.target.classList.contains("escuro"));
+      });
+    }, { rootMargin: "-50% 0px -50% 0px" });
+    paineis.forEach(function (p) { olho.observe(p); });
+  }
 
   /* ---------- O F da logo, montado uma vez na abertura ---------- */
   var tela = document.getElementById("efe"), ctx = tela.getContext("2d");

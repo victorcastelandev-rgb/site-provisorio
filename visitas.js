@@ -8,6 +8,7 @@
 
   function guardar(onde, k, v) { try { if (v === undefined) return onde().getItem(k); onde().setItem(k, v); } catch (e) {} return null; }
   var local = function () { return localStorage; }, sessao = function () { return sessionStorage; };
+  if (location.protocol === "file:") return; // aberto no computador, sem ser o site publicado
   if (location.hash === "#nao-contar") guardar(local, "nao-contar", "1");
   if (guardar(local, "nao-contar") === "1" || navigator.webdriver) return;
 
@@ -37,8 +38,9 @@
   function passo(tipo, detalhe) { pronta.then(function () { enviar({ p_tipo: tipo, p_detalhe: detalhe || null }); }); }
 
   // Partes do site que a pessoa parou para ver (pelo menos 3 segundos na tela)
-  var partes = { sistema: "Sistema", segmentos: "Para quem é",
-    como: "Implantação", sobre: "Sobre a empresa", duvidas: "Dúvidas", contato: "Contato" };
+  var partes = { problema: "O problema", vendas: "Vendas", caixa: "Caixa", estoque: "Estoque", financeiro: "Financeiro",
+    posto: "Posto", academia: "Academia", ramos: "Outros ramos", como: "Como funciona", situacao: "O que já funciona",
+    duvidas: "Dúvidas", contato: "Contato" };
   var vistas = (guardar(sessao, "vistas") || "").split(","), relogios = {};
   if ("IntersectionObserver" in window) {
     var olho = new IntersectionObserver(function (lista) {
