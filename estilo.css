@@ -56,14 +56,13 @@ button { font: inherit; cursor: pointer; }
 h1 span { display: block; color: var(--verde); }
 .chamada { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; margin-top: 30px; }
 .chamada .frase { max-width: 31em; }
-.palco { position: relative; margin-top: clamp(36px, 6vh, 56px); perspective: 1600px; --p: 0; }
-.janela { padding: 34px 10px 10px; border-radius: 12px; background: #1b2b44; transform-origin: 50% 0; transform: rotateX(calc((1 - var(--p)) * 16deg)); position: relative; }
-.janela::before { content: ""; position: absolute; z-index: 1; left: 14px; top: 13px; width: 48px; height: 9px; background: linear-gradient(90deg, var(--verde) 0 20px, transparent 20px 24px, #17965a 24px 34px, transparent 34px 38px, var(--branco) 38px); }
-.h-financeiro { --i: 1920; --x: 0; --y: 0; --l: 1140; --a: 640; }
-.solta { position: absolute; border-radius: var(--canto); box-shadow: 0 34px 60px -18px rgba(4, 10, 20, .75); }
-.solta-a { width: 33%; left: -2.5%; bottom: 104px; transform: translateY(calc((1 - var(--p)) * 50px)); }
-.solta-b { width: 37%; right: -2.5%; bottom: 140px; transform: translateY(calc((1 - var(--p)) * 86px)); }
-.h-alunos { --i: 1920; --x: 394; --y: 318; --l: 352; --a: 184; }
+.palco { margin-top: clamp(36px, 6vh, 56px); }
+/* As telas ficam lado a lado, com a mesma altura, sem uma cobrir a outra */
+.janela { position: relative; display: flex; gap: 10px; padding: 34px 10px 10px; border-radius: 12px; background: #1b2b44; }
+.janela::before { content: ""; position: absolute; left: 14px; top: 13px; width: 48px; height: 9px; background: linear-gradient(90deg, var(--verde) 0 20px, transparent 20px 24px, #17965a 24px 34px, transparent 34px 38px, var(--branco) 38px); }
+.janela .recorte { flex: calc(var(--l) / var(--a)) 1 0; min-width: 0; border-radius: 4px; }
+.h-financeiro { --i: 1920; --x: 380; --y: 225; --l: 760; --a: 422; }
+.h-pagamento { --i: 560; --x: 0; --y: 0; --l: 560; --a: 444; }
 .palco figcaption { margin-top: 20px; font-size: .95rem; }
 
 /* Faixa com os ramos: anda com a rolagem */
@@ -116,10 +115,10 @@ h1 span { display: block; color: var(--verde); }
 .p-tinta { background: var(--fundo); color: var(--texto); --titulo: var(--branco); --fio: var(--linha); }
 .p-verde { background: var(--verde); color: #0a2a22; --titulo: var(--fundo); --fio: var(--fundo); }
 .peca .recorte, .tela { border-radius: 6px; }
-.par { display: grid; grid-template-columns: 1fr 2.4fr; gap: 24px; align-items: start; margin-top: auto; }
+.par { display: grid; grid-template-columns: 1fr 1.65fr; gap: 24px; align-items: center; margin-block: auto; }
 .pontos li { padding: 12px 0; border-top: 1px solid var(--fio); color: var(--titulo); font-weight: 500; line-height: 1.4; }
 .tela { width: 100%; box-shadow: 0 24px 44px -26px rgba(12, 27, 51, .7); }
-.b-estoque { --i: 1057; --x: 0; --y: 320; --l: 788; --a: 268; background: #e5e2ee; }
+.b-estoque { --i: 1057; --x: 0; --y: 325; --l: 788; --a: 199; background: #e5e2ee; }
 .b-financeiro { --i: 1920; --x: 388; --y: 232; --l: 750; --a: 406; box-shadow: 0 0 0 1px var(--risco); }
 .p-tinta figure { margin-block: auto; }
 .fatos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px clamp(20px, 3vw, 48px); }
@@ -154,16 +153,20 @@ h1 span { display: block; color: var(--verde); }
 .ramo { display: grid; gap: clamp(28px, 3.6vw, 44px); }
 .ramo > * { min-width: 0; }
 .visor { display: grid; gap: 20px; }
-.visor figure { display: grid; place-items: center; aspect-ratio: 1200 / 540; overflow: hidden; border-radius: var(--canto); background: linear-gradient(#24407c, #111c44); }
+.visor figure { display: grid; place-items: center; aspect-ratio: 1200 / 420; overflow: hidden; border-radius: var(--canto); background: linear-gradient(#24407c, #111c44); }
 .visor .recorte { border-radius: 6px; }
 .claro figure { background: #f4f5f8; }
 .t-previsao { --i: 1262; --x: 88; --y: 290; --l: 1092; --a: 298; width: 93%; }
-.t-estoque { --i: 1057; --x: 0; --y: 318; --l: 1057; --a: 268; width: 93%; }
-.t-pagamento { --i: 560; --x: 0; --y: 0; --l: 560; --a: 444; width: 48%; }
-.t-financeiro { --i: 1920; --x: 380; --y: 225; --l: 760; --a: 420; width: 78%; }
-.t-alunos { --i: 1920; --x: 388; --y: 312; --l: 736; --a: 194; width: 74%; }
-.t-receita { --i: 1920; --x: 763; --y: 522; --l: 736; --a: 194; width: 74%; }
-.visor figure:has(.t-receita) { align-content: center; gap: 10px; }
+.t-estoque { --i: 1057; --x: 0; --y: 325; --l: 1057; --a: 199; width: 93%; }
+.t-pagamento { --i: 560; --x: 0; --y: 0; --l: 560; --a: 444; width: 39%; }
+.t-financeiro { --i: 1920; --x: 380; --y: 225; --l: 760; --a: 422; width: 58%; }
+/* Quatro números em uma linha só */
+.visor .numeros { grid-template-columns: repeat(4, 1fr); gap: 16px; padding: 0 24px; }
+.t-numero { --i: 1920; --l: 234; --a: 128; width: 100%; box-shadow: 0 0 0 1px var(--risco); }
+.n-alunos { --x: 398; --y: 322; } .n-novas { --x: 773; --y: 322; } .n-fatura { --x: 773; --y: 532; } .n-recebida { --x: 1148; --y: 532; }
+.so-cel { display: none; }
+.t-media { --i: 1262; --x: 810; --y: 383; --l: 360; --a: 98; }
+.t-dias { --i: 1262; --x: 96; --y: 484; --l: 614; --a: 94; }
 .escolha { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .escolha button { min-height: 46px; padding: 8px 18px; border: 1px solid #62738c; border-radius: 4px; background: transparent; color: var(--branco); font-weight: 600; }
 .escolha button:hover { border-color: var(--branco); }
@@ -239,6 +242,8 @@ details p { padding: 0 0 26px; max-width: 40em; }
 .lupa :focus-visible { outline-offset: -3px; }
 .lupa .area { overflow: auto; max-height: calc(94vh - 48px); }
 .lupa .recorte { width: 100%; min-width: 760px; }
+.lupa .area:has(.t-numero) { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px; background: #f4f5f8; }
+.lupa .t-numero { min-width: 0; }
 .lupa .t-pagamento { width: min(100%, 800px); min-width: 0; margin: 0 auto; }
 
 /* Entrada suave: a parte sobe, sem nunca ficar invisível */
@@ -297,19 +302,20 @@ footer nav a:hover, .base a:hover { color: var(--branco); text-decoration: under
   .chamada .botao, .ramo > .botao, .contato .botao, .monte .botao { width: 100%; padding-left: 10px; padding-right: 10px; text-align: center; }
   .chamada .botoes { width: 100%; }
   /* No celular, cada recorte fecha mais para a letra continuar legível */
-  .palco { padding-bottom: 0; }
-  .janela { padding: 26px 6px 6px; }
+  .janela { flex-direction: column; gap: 6px; padding: 26px 6px 6px; }
   .janela::before { left: 10px; top: 9px; }
-  .h-financeiro { --x: 380; --y: 40; --l: 760; --a: 780; }
-  .solta-a { display: none; }
-  .solta-b { width: 82%; right: -8px; bottom: 100px; transform: translateY(calc((1 - var(--p)) * 18px)); }
+  .janela .recorte { flex: none; }
   .par { grid-template-columns: minmax(0, 1fr); }
   .par figure { order: -1; }
-  .b-estoque { --l: 440; --a: 268; }
+  .b-estoque { --l: 440; }
   .visor figure { aspect-ratio: auto; min-height: 300px; }
-  .visor .t-previsao { --l: 372; --a: 298; width: 92%; }
-  .visor .t-estoque { --l: 440; --a: 270; width: 92%; }
-  .visor .t-pagamento, .visor .t-financeiro, .visor .t-alunos, .visor .t-receita { width: 92%; }
+  .visor figure { align-content: center; gap: 10px; }
+  .visor .t-previsao { display: none; }
+  .visor .so-cel { display: block; width: 92%; }
+  .visor .t-estoque { --l: 440; width: 92%; }
+  .visor .t-pagamento, .visor .t-financeiro { width: 92%; }
+  .visor .numeros { grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 10px; }
+  .fatos.quatro { grid-template-columns: minmax(0, 1fr); }
   .escolha button { flex: 1 1 auto; padding: 8px 12px; }
   .escolha .ampliar { flex: 1 1 100%; margin-left: 0; }
   .cartoes.quatro, .etapas { grid-template-columns: minmax(0, 1fr); }

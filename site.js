@@ -112,16 +112,14 @@
 
   /* ---------- Rolagem: andamento no topo, tela da abertura e faixa dos ramos ---------- */
   var calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var andamento = document.getElementById("andamento"), palco = document.getElementById("palco"), faixa = document.getElementById("faixa"), marcado = false;
+  var andamento = document.getElementById("andamento"), faixa = document.getElementById("faixa"), marcado = false;
   function rolar() {
     marcado = false;
     var y = window.scrollY, total = document.documentElement.scrollHeight - innerHeight;
     andamento.style.setProperty("--lido", total > 0 ? Math.min(1, y / total) : 0);
     if (calmo) return;
-    if (y < innerHeight * 2) palco.style.setProperty("--p", Math.min(1, y / (innerHeight * .55)));
     if (y < innerHeight * 3) faixa.style.transform = "translateX(" + (-y * .45 - 40) + "px)";
   }
-  if (calmo) palco.style.setProperty("--p", 1);
   addEventListener("scroll", function () { if (!marcado) { marcado = true; requestAnimationFrame(rolar); } }, { passive: true });
   addEventListener("resize", rolar); rolar();
 
