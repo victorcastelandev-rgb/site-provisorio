@@ -267,6 +267,8 @@ footer nav a:hover, .base a:hover { color: var(--branco); text-decoration: under
 .base a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; text-decoration: none; }
 .flutuante { display: none; }
 
+/* Com o link da loja, o menu aperta um pouco entre 1181 e 1340 px */
+@media (min-width: 1181px) and (max-width: 1340px) { .topo { gap: 20px; } .topo nav { gap: 18px; } .topo > .botao { white-space: nowrap; } }
 @media (max-width: 1180px) {
   .topo { gap: 14px; }
   .topo > .botao { margin-left: auto; }
