@@ -8,7 +8,7 @@
 
   function guardar(onde, k, v) { try { if (v === undefined) return onde().getItem(k); onde().setItem(k, v); } catch (e) {} return null; }
   var local = function () { return localStorage; }, sessao = function () { return sessionStorage; };
-  if (location.protocol === "file:") return; // aberto no computador, sem ser o site publicado
+  if (!/^(www\.)?firmesoft\.com$/.test(location.hostname)) return; // prévias e testes não entram na conta
   if (location.hash === "#nao-contar") guardar(local, "nao-contar", "1");
   if (guardar(local, "nao-contar") === "1" || navigator.webdriver) return;
 
@@ -59,4 +59,59 @@
     var tipo = a.dataset.contato;
     a.addEventListener("click", function () { if (!a.href) return; if (a.dataset.montou) passo("montou", a.dataset.montou.slice(0, 120)); passo(tipo); });
   });
+
+  // LOJA (/selecao): páginas abertas, categorias, buscas, produtos que apareceram na tela e cliques que saem para a Amazon.
+  // O carrinho e a compra acontecem fora do site, então o último passo que dá para ver aqui é o clique de saída.
+  if (!/^\/selecao(\/|$)/.test(location.pathname)) return;
+  var feitos = (guardar(sessao, "loja") || "").split("\n");
+  function umaVez(tipo, detalhe) {
+    detalhe = (detalhe || "").replace(/\s+/g, " ").trim().slice(0, 100);
+    var k = tipo + ":" + detalhe.toLowerCase();
+    if (!detalhe || feitos.indexOf(k) >= 0) return;
+    feitos.push(k); guardar(sessao, "loja", feitos.join("\n")); passo(tipo, detalhe);
+  }
+  function texto(e) { return e ? e.textContent : ""; }
+  function produto(a) { return (/\/dp\/([A-Z0-9]{10})/.exec(a.href) || [])[1]; }
+
+  var cartoes = document.querySelectorAll("li[data-g]"), nomes = {};
+  cartoes.forEach(function (li) { li.querySelectorAll("a[href]").forEach(function (a) { var c = produto(a); if (c) nomes[c] = texto(li.querySelector("h3")); }); });
+
+  umaVez("loja", /\/guias\//.test(location.pathname) ? "Guia: " + texto(document.querySelector("h1")) : "Vitrine");
+
+  function categoria() {
+    var g = location.hash.slice(1), a = g && document.querySelector('.dep a[data-f="' + g.replace(/[^a-z]/g, "") + '"]');
+    if (a) umaVez("categoria", texto(a));
+  }
+  categoria(); addEventListener("hashchange", categoria);
+
+  // Busca: conta quando a pessoa para de digitar, toca em Buscar ou usa um dos termos prontos.
+  var campo = document.getElementById("q"), espera;
+  umaVez("busca", new URLSearchParams(location.search).get("q"));
+  if (campo) {
+    campo.addEventListener("input", function () { clearTimeout(espera); espera = setTimeout(function () { if (campo.value.trim().length > 2) umaVez("busca", campo.value); }, 2000); });
+    if (campo.form) campo.form.addEventListener("submit", function () { clearTimeout(espera); umaVez("busca", campo.value); });
+  }
+
+  // Produto visto: mais da metade do cartão na tela por 2 segundos.
+  if ("IntersectionObserver" in window) {
+    var vitrine = new IntersectionObserver(function (lista) {
+      lista.forEach(function (x) {
+        var li = x.target; clearTimeout(li.relogio);
+        if (x.isIntersecting) li.relogio = setTimeout(function () { vitrine.unobserve(li); umaVez("produto", texto(li.querySelector("h3"))); }, 2000);
+      });
+    }, { threshold: 0.55 });
+    cartoes.forEach(function (li) { vitrine.observe(li); });
+  }
+
+  function clique(e) {
+    if (e.type === "auxclick" && e.button !== 1) return; // botão do meio também abre o produto
+    var a = e.target.closest && e.target.closest("a[href]");
+    if (!a) return;
+    if (a.dataset.q) { umaVez("busca", a.dataset.q); return; }
+    var destino = /(^|\.)amazon\.com\.br$/.test(a.hostname) ? "Amazon" : /(^|\.)(meli\.la|mercadoli[vb]re\.com(\.br)?)$/.test(a.hostname) ? "Mercado Livre" : "";
+    if (!destino) return;
+    var li = a.closest("li[data-g]"), nome = (li && texto(li.querySelector("h3"))) || nomes[produto(a)] || texto(a.querySelector("b")) || "Outro link";
+    passo("clique", nome.replace(/[|\s]+/g, " ").trim().slice(0, 100) + " | " + destino);
+  }
+  document.addEventListener("click", clique); document.addEventListener("auxclick", clique);
 })();
