@@ -60,7 +60,7 @@
     a.addEventListener("click", function () { if (!a.href) return; if (a.dataset.montou) passo("montou", a.dataset.montou.slice(0, 120)); passo(tipo); });
   });
 
-  // LOJA (/selecao): páginas abertas, categorias, buscas, produtos que apareceram na tela e cliques que saem para a Amazon.
+  // LOJA (/selecao): páginas abertas, categorias, buscas, produtos que apareceram na tela e cliques que saem para as lojas.
   // O carrinho e a compra acontecem fora do site, então o último passo que dá para ver aqui é o clique de saída.
   if (!/^\/selecao(\/|$)/.test(location.pathname)) return;
   var feitos = (guardar(sessao, "loja") || "").split("\n");
@@ -108,7 +108,7 @@
     var a = e.target.closest && e.target.closest("a[href]");
     if (!a) return;
     if (a.dataset.q) { umaVez("busca", a.dataset.q); return; }
-    var destino = /(^|\.)amazon\.com\.br$/.test(a.hostname) ? "Amazon" : /(^|\.)(meli\.la|mercadoli[vb]re\.com(\.br)?)$/.test(a.hostname) ? "Mercado Livre" : "";
+    var destino = /(^|\.)amazon\.com\.br$/.test(a.hostname) ? "Amazon" : /(^|\.)(meli\.la|mercadoli[vb]re\.com(\.br)?)$/.test(a.hostname) ? "Mercado Livre" : /(^|\.)shopee\.com\.br$/.test(a.hostname) ? "Shopee" : "";
     if (!destino) return;
     var li = a.closest("li[data-g]"), nome = (li && texto(li.querySelector("h3"))) || nomes[produto(a)] || texto(a.querySelector("b")) || "Outro link";
     passo("clique", nome.replace(/[|\s]+/g, " ").trim().slice(0, 100) + " | " + destino);
